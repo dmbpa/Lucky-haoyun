@@ -1,12 +1,12 @@
 {
- "checkedAt": "2026-12-31T04:17:15+08:00",
+ "checkedAt": "2026-12-31T04:58:18+08:00",
  "ok": [
-  "dlt",
-  "ssq"
+  "dlt"
  ],
- "errors": {},
+ "errors": {
+  "ssq": "URLError: <urlopen error _ssl.c:1063: The handshake operation timed out>"
+ },
  "latestIssues": {
-  "ssq": "26150",
   "dlt": "26150"
  }
 }
