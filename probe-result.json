@@ -1,29 +1,46 @@
 {
-  "checked_at": "2026-12-30T09:10:02.679418+00:00",
+  "checked_at": "2026-12-30T09:11:23.059484+00:00",
   "results": {
-    "ssq_api": {
-      "url": "https://www.cwl.gov.cn/cwl_admin/front/cwlkj/search/kjxx/findDrawNotice?name=ssq&issueCount=1",
-      "status": 403,
-      "bytes": 88,
-      "head": "网宿云安全平台检测到您当前的访问行为存在异常，请稍后重试...\n"
-    },
-    "ssq_home": {
-      "url": "https://www.cwl.gov.cn/",
-      "status": 403,
-      "bytes": 88,
-      "head": "网宿云安全平台检测到您当前的访问行为存在异常，请稍后重试...\n"
-    },
-    "dlt_list": {
-      "url": "https://www.lottery.gov.cn/kj/kjlb.html?dlt",
-      "status": 567,
-      "bytes": 7350,
-      "head": "<!doctype html><html lang=zh-CN><meta charset=UTF-8><meta content=\"width=device-width,initial-scale=1\" name=viewport><title></title><style>*{margin:0;padding:0;box-sizing:border-box}html{background:#fff;font-family:\"PingFang SC\",-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",Ari"
-    },
-    "dlt_home": {
-      "url": "https://www.lottery.gov.cn/",
+    "sporttery_api": {
+      "url": "https://webapi.sporttery.cn/gateway/lottery/getHistoryPageListV1.qry?gameNo=85&provinceId=0&pageSize=1&isVerify=1&pageNo=1",
       "status": 567,
       "bytes": 7352,
       "head": "<!doctype html><html lang=zh-CN><meta charset=UTF-8><meta content=\"width=device-width,initial-scale=1\" name=viewport><title></title><style>*{margin:0;padding:0;box-sizing:border-box}html{background:#fff;font-family:\"PingFang SC\",-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",Ari"
+    },
+    "datachart_ssq": {
+      "url": "https://datachart.500.com/ssq/history/newinc/history.php?limit=5",
+      "status": 200,
+      "bytes": 4728,
+      "sha256": "fa445aeeed10dad4",
+      "head": "\n<div id=\"container\">\n\n<div class=\"warp\">\n\t<table width=\"100%\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\">\n\t\t<tr>\n\t\t\t<td>\n\t\t\t\t<div class=\"wrap_datachart\">\n\t\t\t\t\t<div class=\"tubiao_box\">\n\t\t\t\t\t\t<div class=\"tubiao_box_t\">\n\t\t\t\t\t\t\t<table width=\"81%\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\">\n\t\t\t\t\t\t\t\t<tr>"
+    },
+    "datachart_dlt": {
+      "url": "https://datachart.500.com/dlt/history/newinc/history.php?limit=5",
+      "status": 200,
+      "bytes": 5324,
+      "sha256": "67c2007c7ec148b6",
+      "head": "\n<div id=\"container\">\n<div class=\"warp\">\n\t\t<div class=\"wrap_datachart\">\n\t<table width=\"100%\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\">\t\t\n\t\t<tr>\n\t\t\t<td>\n\t\t\t\t<div class=\"wrap_datachart\">\n\t\t\t\t\t<div class=\"tubiao_box\">\n\t\t\t\t\t\t<div class=\"tubiao_box_t\">\n\t\t\t\t\t\t\t<table width=\"81%\" border=\"0\" cellspacing=\""
+    },
+    "ai_caipiao_json": {
+      "url": "https://raw.githubusercontent.com/ai-caipiao/ai-caipiao/main/data/draws.json",
+      "status": 200,
+      "bytes": 120327,
+      "sha256": "fb90f51e221de2b0",
+      "head": "{\n \"ssq\": [\n  {\n   \"issue\": \"2026001\",\n   \"date\": \"2026-01-01\",\n   \"numbers\": [\n    2,\n    6,\n    11,\n    12,\n    13,\n    33,\n    15\n   ]\n  },\n  {\n   \"issue\": \"2026002\",\n   \"date\": \"2026-01-04\",\n   \"numbers\": [\n    1,\n    5,\n    7,\n    18,\n    30,\n    32,\n    2\n   ]\n  },\n  {\n   \"issue\": \"2026003\",\n "
+    },
+    "zhcw_ssq": {
+      "url": "https://www.zhcw.com/kjxx/ssq/",
+      "status": 200,
+      "bytes": 15567,
+      "sha256": "19208633fc9a3e7e",
+      "head": "\n<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"UTF-8\"/>\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"/>\n<meta name=\"keywords\" content=\"\"/>\n<meta name=\"description\" content=\"\"/>\n<title>双色球开奖结果_中彩网</title>\n<link type=\"text/css\" rel=\"stylesheet\" href=\"/static/css/"
+    },
+    "sina_dlt": {
+      "url": "https://lotto.sina.cn/open/openDetail.d.html?lottId=201",
+      "status": 200,
+      "bytes": 4831,
+      "sha256": "98868c97c551f2eb",
+      "head": "<!doctype html>\n<html>\n<head>\n  <meta charset=\"utf-8\">\n  <title>大乐透第26149期开奖结果_红球：01 15 18 23 33；蓝球：06 07_新浪彩票</title>\n  <meta name=\"keywords\" content=\"大乐透第26149期,大乐透开奖号码,大乐透开奖结果,大乐透奖池\"/>\n  <meta name=\"descriptio"
     }
   }
 }
