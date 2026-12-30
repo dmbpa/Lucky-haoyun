@@ -18,7 +18,7 @@ from datetime import datetime, timezone, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT, "data")
-UA = {"User-Agent": "Mozilla/5.0 (compatible; LuckyHaoyun/1.0)", "Accept": "text/html,*/*"}
+UA = {"User-Agent": "Mozilla/5.0", "Accept": "application/json,text/html,*/*", "Accept-Language": "zh-CN,zh;q=0.9"}
 GAMES = {
     "ssq": {"main_count": 6, "main_max": 33, "sub_count": 1, "sub_max": 16,
             "url": "https://datachart.500.com/ssq/history/newinc/history.php?limit=30"},
@@ -153,64 +153,63 @@ def load_json(path, default):
 
 def main():
     now = datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds")
-    fetched = {}
-    for game in GAMES:
-        html = fetch(GAMES[game]["url"])
-        draws = parse_datachart(game, html)
-        validate(game, draws)
-        try:
-            verify_second_source(game, draws[0])
-            draws[0]["verifyStatus"] = "dual_source"
-            print(f"{game}: 主源 {len(draws)} 期，最新 {draws[0]['issue']}，第二源校验通过")
-        except Exception as e:  # noqa: BLE001
-            # 第二源页面结构/更新延迟不应阻断主源发布；如实标注未双源校验
-            draws[0]["verifyStatus"] = "primary_only"
-            print(f"{game}: 第二源校验未通过（{e}），按主源发布并标注 primary_only", file=sys.stderr)
-        fetched[game] = draws
-
     old_latest = load_json(os.path.join(DATA_DIR, "latest.json"), {"draws": {}})
     old_history = load_json(os.path.join(DATA_DIR, "history.json"), {"draws": []})
     old_version = load_json(os.path.join(DATA_DIR, "version.json"), {"dataVersion": 0})
-
+    fetched, errors = {}, {}
+    for game in GAMES:
+        try:
+            html = fetch(GAMES[game]["url"])
+            draws = parse_datachart(game, html)
+            validate(game, draws)
+            try:
+                verify_second_source(game, draws[0])
+                draws[0]["verifyStatus"] = "dual_source"
+                print(f"{game}: 主源 {len(draws)} 期，最新 {draws[0]['issue']}，第二源校验通过")
+            except Exception as e:  # noqa: BLE001
+                draws[0]["verifyStatus"] = "primary_only"
+                print(f"{game}: 第二源校验未通过（{e}），按主源发布并标注 primary_only", file=sys.stderr)
+            fetched[game] = draws
+        except Exception as e:  # noqa: BLE001
+            errors[game] = f"{type(e).__name__}: {e}"
+            print(f"{game}: 更新失败，保留旧数据：{errors[game]}", file=sys.stderr)
+    os.makedirs(DATA_DIR, exist_ok=True)
+    status = {"checkedAt": now, "ok": sorted(fetched), "errors": errors,
+              "latestIssues": {g: d[0]["issue"] for g, d in fetched.items()}}
+    with open(os.path.join(DATA_DIR, "update-status.json"), "w", encoding="utf-8") as f:
+        json.dump(status, f, ensure_ascii=False, indent=1)
+    if not fetched:
+        return 1
     merged = {}
     for d in old_history.get("draws", []):
         merged[(d.get("game"), d.get("issue"))] = d
     for game, draws in fetched.items():
         for d in draws:
             merged[(game, d["issue"])] = d
-    history = sorted(merged.values(),
-                     key=lambda d: (d.get("date") or "", int(d["issue"])), reverse=True)
-    # 每彩种保留最近 200 期
+    history = sorted(merged.values(), key=lambda d: (d.get("date") or "", int(d["issue"])), reverse=True)
     kept, counts = [], {}
     for d in history:
         counts[d["game"]] = counts.get(d["game"], 0) + 1
         if counts[d["game"]] <= 200:
             kept.append(d)
-
-    latest = {"schemaVersion": 1, "status": "ok", "updatedAt": now,
-              "draws": {g: fetched[g][0] for g in GAMES}}
+    latest_draws = dict(old_latest.get("draws", {}))
+    for g, draws in fetched.items():
+        latest_draws[g] = draws[0]
+    latest = {"schemaVersion": 1, "status": "ok" if not errors else "partial",
+              "updatedAt": now, "draws": latest_draws}
     history_doc = {"schemaVersion": 1, "status": "ok", "updatedAt": now, "draws": kept}
-
     def core(doc):
-        d = dict(doc)
-        d.pop("updatedAt", None)
-        return d
-
+        d = dict(doc); d.pop("updatedAt", None); return d
     if core(latest) == core(old_latest) and core(history_doc) == core(old_history):
-        print("数据未变化，不写文件。")
-        return 0
-
-    os.makedirs(DATA_DIR, exist_ok=True)
-    version = {"schemaVersion": 1,
-               "dataVersion": int(old_version.get("dataVersion", 0)) + 1,
-               "appVersion": old_version.get("appVersion", "1.0.0"),
-               "updatedAt": now}
-    for name, doc in (("latest.json", latest), ("history.json", history_doc),
-                      ("version.json", version)):
+        print("数据未变化，不写数据文件（状态文件已更新）。")
+        return 0 if not errors else 1
+    version = {"schemaVersion": 1, "dataVersion": int(old_version.get("dataVersion", 0)) + 1,
+               "appVersion": old_version.get("appVersion", "1.0.0"), "updatedAt": now}
+    for name, doc in (("latest.json", latest), ("history.json", history_doc), ("version.json", version)):
         with open(os.path.join(DATA_DIR, name), "w", encoding="utf-8") as f:
             json.dump(doc, f, ensure_ascii=False, indent=1)
-    print(f"已更新：dataVersion={version['dataVersion']}，历史 {len(kept)} 期。")
-    return 0
+    print(f"已更新：dataVersion={version['dataVersion']}，历史 {len(kept)} 期，失败彩种 {sorted(errors)}。")
+    return 0 if not errors else 1
 
 
 if __name__ == "__main__":
