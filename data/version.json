@@ -1,1 +1,6 @@
-{"appVersion":"1.0.0","dataVersion":1,"schemaVersion":1,"updatedAt":"2026-12-30T17:25:00+08:00"}
+{
+ "schemaVersion": 1,
+ "dataVersion": 2,
+ "appVersion": "1.0.0",
+ "updatedAt": "2026-12-31T03:51:36+08:00"
+}
