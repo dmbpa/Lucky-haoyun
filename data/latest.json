@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "status": "partial",
- "updatedAt": "2026-12-31T03:51:36+08:00",
+ "status": "ok",
+ "updatedAt": "2026-12-31T03:53:20+08:00",
  "draws": {
   "dlt": {
    "game": "dlt",
@@ -39,27 +39,39 @@
    "verifyStatus": "dual_source"
   },
   "ssq": {
-   "date": "2026-12-27",
    "game": "ssq",
-   "issue": "26149",
-   "locationStatus": "待补查",
-   "locations": [],
+   "issue": "26150",
+   "date": "2026-12-29",
    "main": [
-    2,
-    6,
-    17,
-    19,
-    24,
-    27
+    5,
+    7,
+    15,
+    18,
+    27,
+    32
    ],
-   "pool": 1380099608,
-   "prizes": [],
-   "sales": null,
-   "source": "种子数据，待核",
-   "status": "seed",
    "sub": [
-    12
-   ]
+    3
+   ],
+   "pool": 1398837652,
+   "sales": 386158838,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 7,
+     "amount": 7791586
+    },
+    {
+     "level": 2,
+     "count": 242,
+     "amount": 100935
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete",
+   "verifyStatus": "dual_source"
   }
  }
 }

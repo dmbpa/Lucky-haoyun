@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "status": "ok",
- "updatedAt": "2026-12-31T03:51:36+08:00",
+ "updatedAt": "2026-12-31T03:53:20+08:00",
  "draws": [
   {
    "game": "dlt",
@@ -30,6 +30,41 @@
      "level": 2,
      "count": 0,
      "amount": 0
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete",
+   "verifyStatus": "dual_source"
+  },
+  {
+   "game": "ssq",
+   "issue": "26150",
+   "date": "2026-12-29",
+   "main": [
+    5,
+    7,
+    15,
+    18,
+    27,
+    32
+   ],
+   "sub": [
+    3
+   ],
+   "pool": 1398837652,
+   "sales": 386158838,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 7,
+     "amount": 7791586
+    },
+    {
+     "level": 2,
+     "count": 242,
+     "amount": 100935
     }
    ],
    "locations": [],
@@ -73,11 +108,9 @@
    "status": "complete"
   },
   {
-   "date": "2026-12-27",
    "game": "ssq",
    "issue": "26149",
-   "locationStatus": "待补查",
-   "locations": [],
+   "date": "2026-12-27",
    "main": [
     2,
     6,
@@ -86,14 +119,27 @@
     24,
     27
    ],
-   "pool": 1380099608,
-   "prizes": [],
-   "sales": null,
-   "source": "种子数据，待核",
-   "status": "seed",
    "sub": [
     12
-   ]
+   ],
+   "pool": 1380099608,
+   "sales": 415619752,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 10,
+     "amount": 7543526
+    },
+    {
+     "level": 2,
+     "count": 123,
+     "amount": 258488
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
   },
   {
    "game": "dlt",
@@ -122,6 +168,40 @@
      "level": 2,
      "count": 109,
      "amount": 109944
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
+  },
+  {
+   "game": "ssq",
+   "issue": "26148",
+   "date": "2026-12-24",
+   "main": [
+    4,
+    13,
+    19,
+    22,
+    23,
+    29
+   ],
+   "sub": [
+    13
+   ],
+   "pool": 1360152636,
+   "sales": 393009186,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 8,
+     "amount": 7678942
+    },
+    {
+     "level": 2,
+     "count": 114,
+     "amount": 234994
     }
    ],
    "locations": [],
@@ -164,6 +244,40 @@
    "status": "complete"
   },
   {
+   "game": "ssq",
+   "issue": "26147",
+   "date": "2026-12-22",
+   "main": [
+    9,
+    10,
+    17,
+    19,
+    29,
+    33
+   ],
+   "sub": [
+    12
+   ],
+   "pool": 1341215901,
+   "sales": 388564464,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 10,
+     "amount": 6977421
+    },
+    {
+     "level": 2,
+     "count": 212,
+     "amount": 116593
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
+  },
+  {
    "game": "dlt",
    "issue": "26146",
    "date": "2026-12-21",
@@ -190,6 +304,40 @@
      "level": 2,
      "count": 126,
      "amount": 52649
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
+  },
+  {
+   "game": "ssq",
+   "issue": "26146",
+   "date": "2026-12-20",
+   "main": [
+    2,
+    11,
+    13,
+    15,
+    25,
+    31
+   ],
+   "sub": [
+    14
+   ],
+   "pool": 1336836809,
+   "sales": 409698840,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 5,
+     "amount": 10000000
+    },
+    {
+     "level": 2,
+     "count": 123,
+     "amount": 280519
     }
    ],
    "locations": [],
@@ -232,6 +380,40 @@
    "status": "complete"
   },
   {
+   "game": "ssq",
+   "issue": "26145",
+   "date": "2026-12-17",
+   "main": [
+    4,
+    9,
+    10,
+    14,
+    22,
+    32
+   ],
+   "sub": [
+    10
+   ],
+   "pool": 1283325030,
+   "sales": 402824472,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 90,
+     "amount": 1111111
+    },
+    {
+     "level": 2,
+     "count": 467,
+     "amount": 47911
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
+  },
+  {
    "game": "dlt",
    "issue": "26144",
    "date": "2026-12-16",
@@ -258,6 +440,40 @@
      "level": 2,
      "count": 93,
      "amount": 265473
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
+  },
+  {
+   "game": "ssq",
+   "issue": "26144",
+   "date": "2026-12-15",
+   "main": [
+    10,
+    13,
+    27,
+    30,
+    31,
+    32
+   ],
+   "sub": [
+    8
+   ],
+   "pool": 1316200893,
+   "sales": 392317168,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 3,
+     "amount": 10000000
+    },
+    {
+     "level": 2,
+     "count": 60,
+     "amount": 452034
     }
    ],
    "locations": [],
@@ -300,6 +516,40 @@
    "status": "complete"
   },
   {
+   "game": "ssq",
+   "issue": "26143",
+   "date": "2026-12-13",
+   "main": [
+    7,
+    15,
+    17,
+    21,
+    27,
+    30
+   ],
+   "sub": [
+    14
+   ],
+   "pool": 1264834671,
+   "sales": 420943814,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 7,
+     "amount": 8309356
+    },
+    {
+     "level": 2,
+     "count": 140,
+     "amount": 206834
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
+  },
+  {
    "game": "dlt",
    "issue": "26142",
    "date": "2026-12-12",
@@ -326,6 +576,40 @@
      "level": 2,
      "count": 115,
      "amount": 122161
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
+  },
+  {
+   "game": "ssq",
+   "issue": "26142",
+   "date": "2026-12-10",
+   "main": [
+    1,
+    3,
+    5,
+    15,
+    21,
+    22
+   ],
+   "sub": [
+    8
+   ],
+   "pool": 1236129561,
+   "sales": 400318746,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 4,
+     "amount": 9162729
+    },
+    {
+     "level": 2,
+     "count": 85,
+     "amount": 244866
     }
    ],
    "locations": [],
@@ -368,6 +652,40 @@
    "status": "complete"
   },
   {
+   "game": "ssq",
+   "issue": "26141",
+   "date": "2026-12-08",
+   "main": [
+    10,
+    15,
+    20,
+    28,
+    32,
+    33
+   ],
+   "sub": [
+    1
+   ],
+   "pool": 1210339542,
+   "sales": 392542264,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 7,
+     "amount": 7216015
+    },
+    {
+     "level": 2,
+     "count": 76,
+     "amount": 255133
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
+  },
+  {
    "game": "dlt",
    "issue": "26140",
    "date": "2026-12-07",
@@ -394,6 +712,40 @@
      "level": 2,
      "count": 220,
      "amount": 40676
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
+  },
+  {
+   "game": "ssq",
+   "issue": "26140",
+   "date": "2026-12-06",
+   "main": [
+    1,
+    6,
+    7,
+    10,
+    12,
+    18
+   ],
+   "sub": [
+    2
+   ],
+   "pool": 1202681238,
+   "sales": 433581256,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 7,
+     "amount": 8279442
+    },
+    {
+     "level": 2,
+     "count": 162,
+     "amount": 177130
     }
    ],
    "locations": [],
@@ -436,6 +788,40 @@
    "status": "complete"
   },
   {
+   "game": "ssq",
+   "issue": "26139",
+   "date": "2026-12-03",
+   "main": [
+    2,
+    8,
+    15,
+    16,
+    23,
+    32
+   ],
+   "sub": [
+    3
+   ],
+   "pool": 1174551972,
+   "sales": 416088038,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 15,
+     "amount": 6003455
+    },
+    {
+     "level": 2,
+     "count": 361,
+     "amount": 52118
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
+  },
+  {
    "game": "dlt",
    "issue": "26138",
    "date": "2026-12-02",
@@ -462,6 +848,40 @@
      "level": 2,
      "count": 188,
      "amount": 46274
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
+  },
+  {
+   "game": "ssq",
+   "issue": "26138",
+   "date": "2026-12-01",
+   "main": [
+    2,
+    14,
+    19,
+    21,
+    24,
+    27
+   ],
+   "sub": [
+    10
+   ],
+   "pool": 1208159416,
+   "sales": 415603464,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 3,
+     "amount": 10000000
+    },
+    {
+     "level": 2,
+     "count": 78,
+     "amount": 324314
     }
    ],
    "locations": [],
@@ -504,6 +924,40 @@
    "status": "complete"
   },
   {
+   "game": "ssq",
+   "issue": "26137",
+   "date": "2026-11-29",
+   "main": [
+    2,
+    7,
+    9,
+    12,
+    18,
+    29
+   ],
+   "sub": [
+    12
+   ],
+   "pool": 1162269780,
+   "sales": 450203166,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 12,
+     "amount": 6755991
+    },
+    {
+     "level": 2,
+     "count": 369,
+     "amount": 71381
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
+  },
+  {
    "game": "dlt",
    "issue": "26136",
    "date": "2026-11-28",
@@ -530,6 +984,40 @@
      "level": 2,
      "count": 85,
      "amount": 207902
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
+  },
+  {
+   "game": "ssq",
+   "issue": "26136",
+   "date": "2026-11-26",
+   "main": [
+    9,
+    11,
+    22,
+    27,
+    30,
+    33
+   ],
+   "sub": [
+    5
+   ],
+   "pool": 1164322060,
+   "sales": 417083012,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 7,
+     "amount": 7654058
+    },
+    {
+     "level": 2,
+     "count": 138,
+     "amount": 168282
     }
    ],
    "locations": [],
@@ -572,6 +1060,40 @@
    "status": "complete"
   },
   {
+   "game": "ssq",
+   "issue": "26135",
+   "date": "2026-11-24",
+   "main": [
+    2,
+    10,
+    16,
+    22,
+    26,
+    30
+   ],
+   "sub": [
+    8
+   ],
+   "pool": 1148231435,
+   "sales": 409302648,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 13,
+     "amount": 6629354
+    },
+    {
+     "level": 2,
+     "count": 188,
+     "amount": 140835
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
+  },
+  {
    "game": "dlt",
    "issue": "26134",
    "date": "2026-11-23",
@@ -598,6 +1120,40 @@
      "level": 2,
      "count": 268,
      "amount": 24835
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
+  },
+  {
+   "game": "ssq",
+   "issue": "26134",
+   "date": "2026-11-22",
+   "main": [
+    4,
+    5,
+    10,
+    17,
+    21,
+    32
+   ],
+   "sub": [
+    8
+   ],
+   "pool": 1154982023,
+   "sales": 435713586,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 13,
+     "amount": 6115183
+    },
+    {
+     "level": 2,
+     "count": 177,
+     "amount": 102382
     }
    ],
    "locations": [],
@@ -640,6 +1196,40 @@
    "status": "complete"
   },
   {
+   "game": "ssq",
+   "issue": "26133",
+   "date": "2026-11-19",
+   "main": [
+    7,
+    10,
+    11,
+    14,
+    21,
+    26
+   ],
+   "sub": [
+    13
+   ],
+   "pool": 1180114197,
+   "sales": 404226736,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 17,
+     "amount": 5882352
+    },
+    {
+     "level": 2,
+     "count": 140,
+     "amount": 152892
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
+  },
+  {
    "game": "dlt",
    "issue": "26132",
    "date": "2026-11-18",
@@ -666,6 +1256,40 @@
      "level": 2,
      "count": 128,
      "amount": 101697
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
+  },
+  {
+   "game": "ssq",
+   "issue": "26132",
+   "date": "2026-11-17",
+   "main": [
+    5,
+    9,
+    13,
+    17,
+    18,
+    21
+   ],
+   "sub": [
+    11
+   ],
+   "pool": 1215899380,
+   "sales": 402998740,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 11,
+     "amount": 6848394
+    },
+    {
+     "level": 2,
+     "count": 192,
+     "amount": 132372
     }
    ],
    "locations": [],
@@ -708,6 +1332,40 @@
    "status": "complete"
   },
   {
+   "game": "ssq",
+   "issue": "26131",
+   "date": "2026-11-15",
+   "main": [
+    1,
+    10,
+    19,
+    26,
+    31,
+    33
+   ],
+   "sub": [
+    15
+   ],
+   "pool": 1214985444,
+   "sales": 438881432,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 4,
+     "amount": 10000000
+    },
+    {
+     "level": 2,
+     "count": 97,
+     "amount": 335881
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
+  },
+  {
    "game": "dlt",
    "issue": "26130",
    "date": "2026-11-14",
@@ -734,6 +1392,40 @@
      "level": 2,
      "count": 123,
      "amount": 105954
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
+  },
+  {
+   "game": "ssq",
+   "issue": "26130",
+   "date": "2026-11-12",
+   "main": [
+    1,
+    2,
+    6,
+    16,
+    20,
+    28
+   ],
+   "sub": [
+    2
+   ],
+   "pool": 1157243790,
+   "sales": 415319170,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 9,
+     "amount": 7754218
+    },
+    {
+     "level": 2,
+     "count": 160,
+     "amount": 193655
     }
    ],
    "locations": [],
@@ -776,6 +1468,40 @@
    "status": "complete"
   },
   {
+   "game": "ssq",
+   "issue": "26129",
+   "date": "2026-11-10",
+   "main": [
+    3,
+    9,
+    16,
+    20,
+    25,
+    30
+   ],
+   "sub": [
+    5
+   ],
+   "pool": 1134076885,
+   "sales": 409899552,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 47,
+     "amount": 2127659
+    },
+    {
+     "level": 2,
+     "count": 304,
+     "amount": 65451
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
+  },
+  {
    "game": "dlt",
    "issue": "26128",
    "date": "2026-11-09",
@@ -802,6 +1528,40 @@
      "level": 2,
      "count": 78,
      "amount": 210388
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
+  },
+  {
+   "game": "ssq",
+   "issue": "26128",
+   "date": "2026-11-08",
+   "main": [
+    5,
+    6,
+    10,
+    25,
+    27,
+    30
+   ],
+   "sub": [
+    11
+   ],
+   "pool": 1174385127,
+   "sales": 442016354,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 4,
+     "amount": 10000000
+    },
+    {
+     "level": 2,
+     "count": 161,
+     "amount": 175266
     }
    ],
    "locations": [],
@@ -844,6 +1604,40 @@
    "status": "complete"
   },
   {
+   "game": "ssq",
+   "issue": "26127",
+   "date": "2026-11-05",
+   "main": [
+    13,
+    14,
+    19,
+    25,
+    29,
+    32
+   ],
+   "sub": [
+    12
+   ],
+   "pool": 1129731594,
+   "sales": 346422846,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 3,
+     "amount": 10000000
+    },
+    {
+     "level": 2,
+     "count": 79,
+     "amount": 360377
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
+  },
+  {
    "game": "dlt",
    "issue": "26126",
    "date": "2026-11-04",
@@ -870,6 +1664,40 @@
      "level": 2,
      "count": 177,
      "amount": 68251
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
+  },
+  {
+   "game": "ssq",
+   "issue": "26126",
+   "date": "2026-11-03",
+   "main": [
+    9,
+    10,
+    13,
+    22,
+    29,
+    32
+   ],
+   "sub": [
+    12
+   ],
+   "pool": 1074322050,
+   "sales": 342910496,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 5,
+     "amount": 9014860
+    },
+    {
+     "level": 2,
+     "count": 159,
+     "amount": 157816
     }
    ],
    "locations": [],
@@ -912,6 +1740,40 @@
    "status": "complete"
   },
   {
+   "game": "ssq",
+   "issue": "26125",
+   "date": "2026-11-01",
+   "main": [
+    4,
+    6,
+    10,
+    15,
+    26,
+    27
+   ],
+   "sub": [
+    11
+   ],
+   "pool": 1044117721,
+   "sales": 374042920,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 16,
+     "amount": 6100438
+    },
+    {
+     "level": 2,
+     "count": 187,
+     "amount": 117693
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
+  },
+  {
    "game": "dlt",
    "issue": "26124",
    "date": "2026-10-31",
@@ -938,6 +1800,40 @@
      "level": 2,
      "count": 106,
      "amount": 170861
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
+  },
+  {
+   "game": "ssq",
+   "issue": "26124",
+   "date": "2026-10-29",
+   "main": [
+    3,
+    11,
+    17,
+    22,
+    23,
+    29
+   ],
+   "sub": [
+    9
+   ],
+   "pool": 1075698427,
+   "sales": 346568144,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 8,
+     "amount": 6656899
+    },
+    {
+     "level": 2,
+     "count": 220,
+     "amount": 75313
     }
    ],
    "locations": [],
@@ -980,6 +1876,40 @@
    "status": "complete"
   },
   {
+   "game": "ssq",
+   "issue": "26123",
+   "date": "2026-10-27",
+   "main": [
+    4,
+    5,
+    20,
+    21,
+    26,
+    30
+   ],
+   "sub": [
+    12
+   ],
+   "pool": 1079246630,
+   "sales": 334118378,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 5,
+     "amount": 8447916
+    },
+    {
+     "level": 2,
+     "count": 96,
+     "amount": 224473
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
+  },
+  {
    "game": "dlt",
    "issue": "26122",
    "date": "2026-10-26",
@@ -1014,6 +1944,40 @@
    "status": "complete"
   },
   {
+   "game": "ssq",
+   "issue": "26122",
+   "date": "2026-10-25",
+   "main": [
+    1,
+    2,
+    4,
+    17,
+    19,
+    30
+   ],
+   "sub": [
+    9
+   ],
+   "pool": 1056837777,
+   "sales": 364308228,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 7,
+     "amount": 6823202
+    },
+    {
+     "level": 2,
+     "count": 115,
+     "amount": 138721
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
+  },
+  {
    "game": "dlt",
    "issue": "26121",
    "date": "2026-10-24",
@@ -1040,6 +2004,40 @@
      "level": 2,
      "count": 150,
      "amount": 96316
+    }
+   ],
+   "locations": [],
+   "locationStatus": "待补查",
+   "source": "datachart.500.com",
+   "status": "complete"
+  },
+  {
+   "game": "ssq",
+   "issue": "26121",
+   "date": "2026-10-22",
+   "main": [
+    2,
+    7,
+    20,
+    24,
+    26,
+    30
+   ],
+   "sub": [
+    2
+   ],
+   "pool": 1056741122,
+   "sales": 336574558,
+   "prizes": [
+    {
+     "level": 1,
+     "count": 6,
+     "amount": 8113808
+    },
+    {
+     "level": 2,
+     "count": 72,
+     "amount": 324355
     }
    ],
    "locations": [],
