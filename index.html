@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lucky好运选号台</title>
+<style>
+:root{--bg:#f4f6fb;--card:rgba(255,255,255,.82);--text:#17203a;--muted:#6b7690;--line:rgba(20,30,60,.12);--accent:#2563eb;--red:#e03131;--blue:#2470c9;--ok:#0a7d42;--warn:#b25e00;--glass:rgba(255,255,255,.72);--shadow:0 8px 28px rgba(20,30,70,.10)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1220;--card:rgba(24,31,52,.86);--text:#eef2ff;--muted:#9aa6c4;--line:rgba(255,255,255,.14);--accent:#5b8cff;--glass:rgba(18,24,42,.78);--shadow:0 8px 28px rgba(0,0,0,.4)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);padding-bottom:86px}
+header{position:sticky;top:0;z-index:20;background:var(--glass);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-top))}
+h1{font-size:19px;margin:0 0 8px}
+.seg{display:flex;background:rgba(127,140,170,.18);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;color:var(--text);padding:10px;border-radius:9px;font-size:16px;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff}
+main{max-width:640px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 0 12px;box-shadow:var(--shadow)}
+.muted{color:var(--muted);font-size:13px}
+.balls{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.ball{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px;background:radial-gradient(circle at 32% 28%,#ff9a9a,var(--red) 62%,#a61e1e);box-shadow:0 3px 8px rgba(224,49,49,.35)}
+.ball.blue{background:radial-gradient(circle at 32% 28%,#9ecbff,var(--blue) 62%,#154a86);box-shadow:0 3px 8px rgba(36,112,201,.35)}
+.ball.empty{background:transparent;border:2px dashed var(--muted);color:var(--muted);box-shadow:none}
+.ball.sm{width:32px;height:32px;font-size:14px}
+.rowline{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.rowline:last-child{border-bottom:0}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:rgba(37,99,235,.14);color:var(--accent);font-weight:700}
+.tag.lock{background:rgba(10,125,66,.15);color:var(--ok)}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:700;background:var(--accent);color:#fff;cursor:pointer;min-height:46px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.small{padding:8px 11px;min-height:38px;font-size:13px}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.45}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btnrow .btn{flex:1}
+.stepper{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.stepper .num{font-size:26px;font-weight:800;min-width:52px;text-align:center}
+.stepper button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:24px;cursor:pointer}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:var(--glass);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;border:0;background:transparent;color:var(--muted);font-size:14px;font-weight:700;padding:10px 0;border-radius:12px;cursor:pointer}
+nav button.on{color:var(--accent);background:rgba(37,99,235,.12)}
+.page{display:none}.page.on{display:block}
+#drawer{position:fixed;inset:0;z-index:40;display:none}
+#drawer.on{display:block}
+#drawer .mask{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+#drawer .sheet{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.pad{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:8px 0 14px}
+.pad button{aspect-ratio:1;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:15px;font-weight:700;cursor:pointer;min-height:42px}
+.pad button.sel-red{background:var(--red);color:#fff;border-color:var(--red)}
+.pad button.sel-blue{background:var(--blue);color:#fff;border-color:var(--blue)}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--text);font-size:15px;margin:5px 0 10px}
+label{font-size:13px;color:var(--muted);font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
+.prize{color:var(--ok);font-weight:800}
+.banner{background:rgba(178,94,0,.14);color:var(--warn);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px;display:none}
+.switch{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.switch input{width:24px;height:24px;margin:0}
+.big{font-size:20px;font-weight:800}
+</style>
+</head>
+<body>
+<header>
+<h1>Lucky好运选号台</h1>
+<div class="seg" id="gameSeg">
+<button data-game="ssq" class="on">双色球</button>
+<button data-game="dlt">大乐透</button>
+</div>
+</header>
+<main>
+<div class="banner" id="banner"></div>
+
+<section class="page on" id="page-list">
+<div class="card" id="latestCard"></div>
+<div class="card">
+<div class="stepper"><span><b>本期总注数</b><div class="muted">您自己定，想买几注调几注</div></span>
+<button id="minusBtn" aria-label="减少一注">−</button><span class="num" id="totalNum">0</span><button id="plusBtn" aria-label="增加一注">＋</button></div>
+<div id="addonWrap"></div>
+<div id="rows"></div>
+<div class="btnrow"><button class="btn ghost" id="addRowBtn">＋ 添加一注</button><button class="btn" id="fillAllBtn">补齐全部</button></div>
+<div class="btnrow"><button class="btn ghost" id="copyBtn">复制清单</button><button class="btn ghost" id="saveBtn">保存本期</button></div>
+<p class="muted" id="summary"></p>
+</div>
+<div class="card">
+<b>玩法计算器</b><span class="muted">（复式 / 胆拖注数金额）</span>
+<label>玩法</label><select id="calcType"><option value="compound">复式</option><option value="dantuo">胆拖</option></select>
+<div id="calcInputs"></div>
+<p id="calcResult" class="big"></p>
+</div>
+</section>
+
+<section class="page" id="page-draw">
+<div class="card"><b>历史开奖</b><div id="historyList"></div></div>
+<div class="card"><b>奖级表（2026 新规）</b><div id="prizeTable"></div>
+<p class="muted">中奖地：有公开信息时显示到市/网点；暂无则标注“待补查 / 仅省级”，不编造。开奖数据为第三方源双源校验，来源见每期标注；福彩、体彩官网对机房访问有拦截，无法直连抓取。</p></div>
+</section>
+
+<section class="page" id="page-chase">
+<div class="card"><b>固定追号</b><div class="muted">独立保存在这里，不占用清单页；需要时带入本期清单。</div>
+<div id="chaseList"></div>
+<div class="btnrow"><button class="btn" id="addChaseBtn">＋ 输入号码并设为追号</button></div></div>
+</section>
+
+<section class="page" id="page-mine">
+<div class="card"><b>数据更新</b><p class="muted" id="dataStatus"></p>
+<div class="btnrow"><button class="btn ghost" id="refreshBtn">手动刷新开奖数据</button></div>
+<label>手动输入开奖号码对奖（主区号码 + 副区号码，空格分隔）</label>
+<input id="manualDraw" placeholder="例：02 06 17 19 24 27 12">
+<div class="btnrow"><button class="btn ghost" id="manualBtn">按手动号码对奖</button></div>
+<p class="muted" id="manualResult"></p></div>
+<div class="card"><b>已保存清单与自动对奖</b><div id="savedList"></div></div>
+<div class="card"><b>设置与备份</b>
+<div class="switch"><span>允许重复注<span class="muted">（关则清单内整注去重）</span></span><input type="checkbox" id="allowDup"></div>
+<div class="btnrow"><button class="btn ghost" id="exportBtn">导出备份</button><button class="btn ghost" id="importBtn">导入备份</button></div>
+<input type="file" id="importFile" accept=".json,application/json" style="display:none">
+<p class="muted">个人数据只存本机浏览器，绝不上传。离线版文件别频繁改名挪窝，换机用备份迁移。</p></div>
+</section>
+</main>
+
+<nav id="bottomNav">
+<button data-page="list" class="on">清单</button>
+<button data-page="draw">开奖</button>
+<button data-page="chase">追号</button>
+<button data-page="mine">我的</button>
+</nav>
+
+<div id="drawer"><div class="mask" id="drawerMask"></div><div class="sheet" id="drawerSheet"></div></div>
+<script>
+"use strict";
+const APP_VERSION="1.0.0";
+const GAMES={
+ ssq:{name:"双色球",mainName:"红球",subName:"蓝球",mainCount:6,mainMax:33,subCount:1,subMax:16,totalCombos:17721088,addon:false},
+ dlt:{name:"大乐透",mainName:"前区",subName:"后区",mainCount:5,mainMax:35,subCount:2,subMax:12,totalCombos:21425712,addon:true}
+};
+const SEED={schemaVersion:1,status:"seed",updatedAt:"2026-12-30T17:25:00+08:00",draws:{
+ ssq:{game:"ssq",issue:"26149",date:"2026-12-27",main:[2,6,17,19,24,27],sub:[12],pool:1380099608,sales:null,prizes:[],locations:[],locationStatus:"待补查",source:"种子数据，待核",status:"seed"},
+ dlt:{game:"dlt",issue:"26149",date:"2026-12-28",main:[1,15,18,23,33],sub:[6,7],pool:754686278,sales:297216221,prizes:[{level:1,count:3,amount:10000000},{level:2,count:70,amount:201973}],locations:[],locationStatus:"待补查",source:"datachart.500.com",status:"complete"}}};
+const MIRRORS=["data/latest.json",
+ "https://cdn.jsdelivr.net/gh/dmbpa/Lucky-haoyun@main/data/latest.json",
+ "https://raw.githubusercontent.com/dmbpa/Lucky-haoyun/main/data/latest.json"];
+const HISTORY_MIRRORS=["data/history.json",
+ "https://cdn.jsdelivr.net/gh/dmbpa/Lucky-haoyun@main/data/history.json",
+ "https://raw.githubusercontent.com/dmbpa/Lucky-haoyun/main/data/history.json"];
+const $=id=>document.getElementById(id);
+const pad2=n=>String(n).padStart(2,"0");
+const money=n=>n==null?"—":Number(n).toLocaleString("zh-CN")+" 元";
+const cryptoOK=!!(window.crypto&&crypto.getRandomValues);
+let uid=Date.now();
+const newId=()=>++uid;
+
+function defaultState(){return{game:"ssq",allowDup:false,
+ lists:{ssq:{rows:[],addon:false},dlt:{rows:[],addon:false}},
+ chase:{ssq:[],dlt:[]},saved:[],cache:null,cacheHistory:null};}
+let S;
+try{S=Object.assign(defaultState(),JSON.parse(localStorage.getItem("luckyHaoyunV1")||"{}"));}
+catch(e){S=defaultState();}
+function save(){try{localStorage.setItem("luckyHaoyunV1",JSON.stringify(S));}catch(e){}}
+let DATA=S.cache&&S.cache.draws?S.cache:SEED;
+let HISTORY=S.cacheHistory&&S.cacheHistory.draws?S.cacheHistory.draws:Object.values(SEED.draws);
+let dataNote=S.cache?"本地缓存":"内嵌种子数据";
+const G=()=>GAMES[S.game];
+const L=()=>S.lists[S.game];
+
+/* 随机：crypto + 拒绝采样 + Fisher-Yates 无放回 */
+function randInt(max){ // 返回 [0,max) 均匀整数，无取余偏差
+ if(!cryptoOK)throw new Error("no-crypto");
+ const limit=Math.floor(4294967296/max)*max;const buf=new Uint32Array(1);
+ do{crypto.getRandomValues(buf);}while(buf[0]>=limit);
+ return buf[0]%max;
+}
+function sample(count,max,exclude){
+ const pool=[];for(let i=1;i<=max;i++)if(!exclude.includes(i))pool.push(i);
+ for(let i=pool.length-1;i>0;i--){const j=randInt(i+1);[pool[i],pool[j]]=[pool[j],pool[i]];}
+ return pool.slice(0,count).sort((a,b)=>a-b);
+}
+function randomBet(game,keepMain,keepSub){
+ const g=GAMES[game];
+ const main=[...keepMain,...sample(g.mainCount-keepMain.length,g.mainMax,keepMain)].sort((a,b)=>a-b);
+ const sub=[...keepSub,...sample(g.subCount-keepSub.length,g.subMax,keepSub)].sort((a,b)=>a-b);
+ return{main,sub};
+}
+const betKey=(m,s)=>m.join(",")+"+"+s.join(",");
+function fillRow(row,existingKeys){
+ const keepMain=row.type==="semi"?(row.keepMain||[]):[];
+ const keepSub=row.type==="semi"?(row.keepSub||[]):[];
+ for(let t=0;t<300;t++){
+  const b=randomBet(S.game,keepMain,keepSub);
+  if(S.allowDup||!existingKeys.has(betKey(b.main,b.sub))){row.main=b.main;row.sub=b.sub;return true;}
+ }
+ return false;
+}
+function isComplete(row){const g=G();return row.main.length===g.mainCount&&row.sub.length===g.subCount;}
+function newRow(type){return{id:newId(),type:type||"random",main:[],sub:[],locked:false};}
+
+/* 组合与奖级 */
+function comb(n,k){if(k<0||k>n)return 0;k=Math.min(k,n-k);let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r);}
+function judge(game,bet,draw,addon){
+ const m=bet.main.filter(n=>draw.main.includes(n)).length;
+ const s=bet.sub.filter(n=>draw.sub.includes(n)).length;
+ if(game==="ssq"){
+  if(m===6&&s===1)return{level:"一等奖",amount:null};
+  if(m===6)return{level:"二等奖",amount:null};
+  if(m===5&&s===1)return{level:"三等奖",amount:3000};
+  if(m===5||(m===4&&s===1))return{level:"四等奖",amount:200};
+  if(m===4||(m===3&&s===1))return{level:"五等奖",amount:10};
+  if(s===1)return{level:"六等奖",amount:5};
+  if(m===3&&(draw.pool||0)>=1500000000)return{level:"福运奖",amount:5};
+  return null;
+ }
+ const hi=(draw.pool||0)>=80000000;
+ let r=null;
+ if(m===5&&s===2)r={level:"一等奖",amount:null,addonable:true};
+ else if(m===5&&s===1)r={level:"二等奖",amount:null,addonable:true};
+ else if(m===5||(m===4&&s===2))r={level:"三等奖",amount:hi?6666:5000};
+ else if(m===4&&s===1)r={level:"四等奖",amount:hi?380:300};
+ else if(m===4||(m===3&&s===2))r={level:"五等奖",amount:hi?200:150};
+ else if((m===3&&s===1)||(m===2&&s===2))r={level:"六等奖",amount:hi?18:15};
+ else if(m===3||(m===2&&s===1)||(m===1&&s===2)||(m===0&&s===2))r={level:"七等奖",amount:hi?7:5};
+ if(r&&addon&&r.addonable)r.level+="（追加+80%）";
+ return r;
+}
+
+/* 渲染 */
+function ballsHTML(main,sub,small){
+ const g=G();let h='<span class="balls">';
+ for(let i=0;i<g.mainCount;i++)h+=main[i]!=null?`<span class="ball${small?" sm":""}">${pad2(main[i])}</span>`:`<span class="ball empty${small?" sm":""}">●</span>`;
+ for(let i=0;i<g.subCount;i++)h+=sub[i]!=null?`<span class="ball blue${small?" sm":""}">${pad2(sub[i])}</span>`:`<span class="ball blue empty${small?" sm":""}">●</span>`;
+ return h+"</span>";
+}
+function renderLatest(){
+ const d=DATA.draws[S.game];
+ if(!d){$("latestCard").innerHTML="<b>暂无开奖数据</b>";return;}
+ const loc=d.locations&&d.locations.length?d.locations.join("；"):(d.locationStatus||"待补查");
+ $("latestCard").innerHTML=`<b>${G().name}最新开奖 · 第 ${d.issue} 期</b> <span class="muted">${d.date||""}</span>
+ ${ballsHTML(d.main,d.sub)}
+ <div class="muted">奖池 ${money(d.pool)} · 中奖地 ${loc}<br>来源 ${d.source||"—"} · 状态 ${d.status==="complete"?"完整版":d.status==="seed"?"种子数据待核":"号码已出待完整"} · ${dataNote} · 更新 ${DATA.updatedAt?DATA.updatedAt.replace("T"," ").slice(0,16):"—"}</div>`;
+ $("dataStatus").textContent=`当前数据：${dataNote}，双色球截至第 ${DATA.draws.ssq?DATA.draws.ssq.issue:"—"} 期，大乐透截至第 ${DATA.draws.dlt?DATA.draws.dlt.issue:"—"} 期，更新时间 ${DATA.updatedAt||"—"}。`;
+}
+const TYPE_NAME={manual:"手选",semi:"半选·带条件随机",random:"纯随机"};
+function renderRows(){
+ const rows=L().rows;
+ $("totalNum").textContent=rows.length;
+ $("addonWrap").innerHTML=G().addon?`<div class="switch"><span>追加投注<span class="muted">（每注 +1 元，仅一、二等奖 +80%）</span></span><input type="checkbox" id="addonChk" ${L().addon?"checked":""}></div>`:"";
+ if(G().addon)$("addonChk").onchange=e=>{L().addon=e.target.checked;save();renderRows();};
+ $("rows").innerHTML=rows.length?rows.map((r,i)=>`
+ <div class="rowline"><b>${i+1}</b>${ballsHTML(r.main,r.sub,true)}
+ <span class="tag">${TYPE_NAME[r.type]}</span>${r.locked?'<span class="tag lock">已锁定</span>':""}
+ <span style="flex:1"></span>
+ <button class="btn ghost small" data-act="edit" data-id="${r.id}">改号</button>
+ <button class="btn ghost small" data-act="reroll" data-id="${r.id}" ${r.locked?"disabled":""}>换一注</button>
+ <button class="btn ghost small" data-act="lock" data-id="${r.id}">${r.locked?"解锁":"锁定"}</button>
+ <button class="btn ghost small" data-act="del" data-id="${r.id}">删除</button></div>`).join("")
+ :'<p class="muted">清单是空的。点右上角 ＋ 增加注数，或添加一注开始选号。</p>';
+ document.querySelectorAll("#rows [data-act]").forEach(b=>b.onclick=()=>rowAction(b.dataset.act,+b.dataset.id));
+ const price=2+(G().addon&&L().addon?1:0);
+ const complete=rows.filter(isComplete).length;
+ const distinct=new Set(rows.filter(isComplete).map(r=>betKey(r.main,r.sub))).size;
+ $("summary").textContent=`共 ${rows.length} 注（已补齐 ${complete} 注）· 合计 ${rows.length*price} 元 · 单注一等奖概率 1/${G().totalCombos.toLocaleString("zh-CN")} · 本清单覆盖 ${distinct}/${G().totalCombos.toLocaleString("zh-CN")}。选号方式不改变单注概率。`;
+}
+function rowAction(act,id){
+ const rows=L().rows;const row=rows.find(r=>r.id===id);if(!row)return;
+ if(act==="del"){L().rows=rows.filter(r=>r.id!==id);}
+ if(act==="lock"){row.locked=!row.locked;}
+ if(act==="reroll"){
+  if(!cryptoOK)return noCrypto();
+  const keys=new Set(rows.filter(r=>r.id!==id&&isComplete(r)).map(r=>betKey(r.main,r.sub)));
+  if(row.type==="manual")row.type="random";
+  if(row.type==="semi"){/* 保留已选号重新补齐：先截断到手选部分由抽屉维护，这里整注重补 */}
+  fillRow(row,keys);
+ }
+ if(act==="edit")openEditor(row);
+ save();renderRows();
+}
+function noCrypto(){alert("此设备浏览器不支持密码学随机接口，随机功能已停用，不会降级为普通随机。手选仍可使用。");}
+
+/* 号码盘抽屉 */
+let editing=null; // {row|null, chase:bool, type, main:[], sub:[]}
+function openEditor(row,chase){
+ editing={row:row||null,chase:!!chase,type:row?row.type:"manual",
+  main:row?[...(row.type==="semi"?(row.keepMain||[]):row.main)]:[],
+  sub:row?[...(row.type==="semi"?(row.keepSub||[]):row.sub)]:[]};
+ renderEditor();$("drawer").classList.add("on");
+}
+function closeEditor(){$("drawer").classList.remove("on");editing=null;}
+function renderEditor(){
+ const g=G(),e=editing;
+ const pad=(max,sel,cls)=>{let h='<div class="pad">';for(let i=1;i<=max;i++)h+=`<button data-n="${i}" class="${sel.includes(i)?cls:""}">${pad2(i)}</button>`;return h+"</div>";};
+ $("drawerSheet").innerHTML=`
+ <b>${e.chase?"输入固定追号":"改号"}</b>
+ <div class="seg" style="margin:10px 0">
+ ${["manual","semi","random"].map(t=>`<button data-type="${t}" class="${e.type===t?"on":""}">${TYPE_NAME[t]}</button>`).join("")}
+ </div>
+ <div class="muted">${e.type==="manual"?`点选 ${g.mainCount} 个${g.mainName} + ${g.subCount} 个${g.subName}`:e.type==="semi"?"点几个您想定的号，余下随机补齐（带条件随机）":"纯随机一注，不做任何筛选"} · 已选 ${g.mainName} ${e.main.length} · ${g.subName} ${e.sub.length}</div>
+ <label>${g.mainName}</label><div id="padMain">${pad(g.mainMax,e.main,"sel-red")}</div>
+ <label>${g.subName}</label><div id="padSub">${pad(g.subMax,e.sub,"sel-blue")}</div>
+ <div class="btnrow"><button class="btn ghost" id="edClear">清空</button>
+ <button class="btn ghost" id="edRandom">随机一注</button>
+ <button class="btn" id="edDone">完成</button></div>
+ <div class="btnrow"><button class="btn ghost" id="edCancel">取消</button></div>`;
+ document.querySelectorAll("#drawerSheet [data-type]").forEach(b=>b.onclick=()=>{e.type=b.dataset.type;renderEditor();});
+ const bind=(id,arr,max,limit)=>document.querySelectorAll(`#${id} button`).forEach(b=>b.onclick=()=>{
+  const n=+b.dataset.n;const i=arr.indexOf(n);
+  if(i>=0)arr.splice(i,1);else if(arr.length<limit)arr.push(n);
+  arr.sort((a,b2)=>a-b2);renderEditor();});
+ bind("padMain",e.main,g.mainMax,g.mainCount);
+ bind("padSub",e.sub,g.subMax,g.subCount);
+ $("edClear").onclick=()=>{e.main=[];e.sub=[];renderEditor();};
+ $("edRandom").onclick=()=>{if(!cryptoOK)return noCrypto();const b=randomBet(S.game,[],[]);e.main=b.main;e.sub=b.sub;if(e.type==="semi")e.type="random";renderEditor();};
+ $("edCancel").onclick=closeEditor;
+ $("edDone").onclick=finishEditor;
+}
+function finishEditor(){
+ const e=editing,g=G();
+ if(e.type==="manual"&&(e.main.length!==g.mainCount||e.sub.length!==g.subCount))
+  return alert(`手选需选满 ${g.mainCount} 个${g.mainName}和 ${g.subCount} 个${g.subName}。`);
+ if(e.type==="semi"&&!cryptoOK)return noCrypto();
+ if(e.chase){
+  if(e.main.length!==g.mainCount||e.sub.length!==g.subCount)return alert("追号需输入完整一注。");
+  S.chase[S.game].push({id:newId(),main:e.main,sub:e.sub});
+ }else{
+  const row=e.row||newRow(e.type);
+  row.type=e.type;
+  if(e.type==="semi"){row.keepMain=[...e.main];row.keepSub=[...e.sub];row.main=[...e.main];row.sub=[...e.sub];
+   const keys=new Set(L().rows.filter(r=>r.id!==row.id&&isComplete(r)).map(r=>betKey(r.main,r.sub)));
+   fillRow(row,keys);
+  }else{row.main=[...e.main];row.sub=[...e.sub];row.keepMain=[];row.keepSub=[];}
+  if(!e.row)L().rows.push(row);
+ }
+ save();closeEditor();renderAll();
+}
+$("drawerMask").onclick=closeEditor;
+
+/* 清单操作 */
+$("plusBtn").onclick=()=>{const r=newRow("random");L().rows.push(r);
+ if(cryptoOK){const keys=new Set(L().rows.filter(x=>x.id!==r.id&&isComplete(x)).map(x=>betKey(x.main,x.sub)));fillRow(r,keys);}
+ save();renderRows();};
+$("minusBtn").onclick=()=>{const rows=L().rows;
+ for(let i=rows.length-1;i>=0;i--)if(!rows[i].locked){rows.splice(i,1);break;}
+ save();renderRows();};
+$("addRowBtn").onclick=()=>openEditor(null,false);
+$("fillAllBtn").onclick=()=>{
+ if(!cryptoOK)return noCrypto();
+ const keys=new Set(L().rows.filter(r=>r.locked&&isComplete(r)).map(r=>betKey(r.main,r.sub)));
+ for(const r of L().rows){if(r.locked&&isComplete(r))continue;
+  if(r.type==="manual"&&isComplete(r)){keys.add(betKey(r.main,r.sub));continue;}
+  if(fillRow(r,keys))keys.add(betKey(r.main,r.sub));}
+ save();renderRows();};
+function listText(rows,game,addon){
+ const g=GAMES[game];
+ return rows.filter(isComplete).map((r,i)=>`${g.name} ${r.main.map(pad2).join(" ")} + ${r.sub.map(pad2).join(" ")}${addon?" 追加":""}`).join("\n");
+}
+$("copyBtn").onclick=async()=>{
+ const t=listText(L().rows,S.game,G().addon&&L().addon);
+ if(!t)return alert("清单里还没有补齐的注。");
+ try{await navigator.clipboard.writeText(t);alert("清单已复制。");}
+ catch(e){prompt("复制下面清单：",t);}
+};
+$("saveBtn").onclick=()=>{
+ const rows=L().rows.filter(isComplete);
+ if(!rows.length)return alert("清单里还没有补齐的注。");
+ S.saved.unshift({id:newId(),game:S.game,date:new Date().toISOString().slice(0,10),
+  addon:!!(G().addon&&L().addon),rows:rows.map(r=>({main:r.main,sub:r.sub,type:r.type}))});
+ save();renderSaved();alert("已保存到「我的」，开奖后自动对奖。");
+};
+
+/* 追号 */
+function renderChase(){
+ const list=S.chase[S.game];
+ $("chaseList").innerHTML=list.length?list.map((c,i)=>`
+ <div class="rowline"><b>追号${i+1}</b>${ballsHTML(c.main,c.sub,true)}<span style="flex:1"></span>
+ <button class="btn ghost small" data-chase-add="${c.id}">带入本期清单</button>
+ <button class="btn ghost small" data-chase-del="${c.id}">删除</button></div>`).join("")
+ :'<p class="muted">还没有固定追号。点下面按钮输入一注并保存。</p>';
+ document.querySelectorAll("[data-chase-add]").forEach(b=>b.onclick=()=>{
+  const c=list.find(x=>x.id===+b.dataset.chaseAdd);
+  L().rows.push({id:newId(),type:"manual",main:[...c.main],sub:[...c.sub],locked:true});
+  save();renderRows();switchPage("list");});
+ document.querySelectorAll("[data-chase-del]").forEach(b=>b.onclick=()=>{
+  S.chase[S.game]=list.filter(x=>x.id!==+b.dataset.chaseDel);save();renderChase();});
+}
+$("addChaseBtn").onclick=()=>openEditor(null,true);
+
+/* 开奖页 */
+function renderDraw(){
+ const list=HISTORY.filter(d=>d.game===S.game);
+ $("historyList").innerHTML=list.length?list.map(d=>`
+ <div class="rowline"><span><b>第 ${d.issue} 期</b> <span class="muted">${d.date||""}</span></span>
+ ${ballsHTML(d.main,d.sub,true)}
+ <span class="muted">奖池 ${money(d.pool)} · 中奖地 ${d.locations&&d.locations.length?d.locations.join("；"):(d.locationStatus||"待补查")} · 来源 ${d.source||"—"}</span></div>`).join("")
+ :'<p class="muted">暂无历史数据，联网刷新后显示。</p>';
+ $("prizeTable").innerHTML=S.game==="ssq"
+ ?`<table><tr><th>奖级</th><th>条件</th><th>奖金</th></tr>
+ <tr><td>一等奖</td><td>6+1</td><td>浮动，最高1000万</td></tr>
+ <tr><td>二等奖</td><td>6+0</td><td>浮动，封顶500万</td></tr>
+ <tr><td>三等奖</td><td>5+1</td><td>3000元</td></tr>
+ <tr><td>四等奖</td><td>5+0 / 4+1</td><td>200元</td></tr>
+ <tr><td>五等奖</td><td>4+0 / 3+1</td><td>10元</td></tr>
+ <tr><td>六等奖</td><td>蓝球中</td><td>5元</td></tr>
+ <tr><td>福运奖</td><td>3+0（奖池≥15亿时）</td><td>5元</td></tr></table>`
+ :`<table><tr><th>奖级</th><th>条件</th><th>奖金（奖池&lt;8亿 / ≥8亿）</th></tr>
+ <tr><td>一等奖</td><td>5+2</td><td>浮动，最高1000万（追加1800万）</td></tr>
+ <tr><td>二等奖</td><td>5+1</td><td>浮动，封顶500万</td></tr>
+ <tr><td>三等奖</td><td>5+0 / 4+2</td><td>5000 / 6666元</td></tr>
+ <tr><td>四等奖</td><td>4+1</td><td>300 / 380元</td></tr>
+ <tr><td>五等奖</td><td>4+0 / 3+2</td><td>150 / 200元</td></tr>
+ <tr><td>六等奖</td><td>3+1 / 2+2</td><td>15 / 18元</td></tr>
+ <tr><td>七等奖</td><td>3+0 / 2+1 / 1+2 / 0+2</td><td>5 / 7元</td></tr></table>
+ <p class="muted">追加每注+1元，仅一、二等奖额外+80%。</p>`;
+}
+
+/* 我的：保存清单对奖 */
+function renderSaved(manualDraw){
+ const el=$("savedList");
+ if(!S.saved.length){el.innerHTML='<p class="muted">还没有保存的清单。</p>';return;}
+ el.innerHTML=S.saved.map(rec=>{
+  const draw=manualDraw&&manualDraw.game===rec.game?manualDraw:DATA.draws[rec.game];
+  const rows=rec.rows.map(r=>{
+   const j=draw?judge(rec.game,r,draw,rec.addon):null;
+   return `<div class="rowline">${ballsHTML(r.main,r.sub,true)}
+   <span class="${j?"prize":"muted"}">${j?j.level+(j.amount?" "+j.amount+"元":"（浮动）"):"未中奖"}</span></div>`;}).join("");
+  return `<div style="border-bottom:1px solid var(--line);padding:8px 0">
+  <b>${GAMES[rec.game].name}清单</b> <span class="muted">${rec.date} · ${rec.rows.length}注${rec.addon?" · 追加":""} · 按第 ${draw?draw.issue:"—"} 期对奖</span>
+  ${rows}<button class="btn ghost small" data-saved-del="${rec.id}">删除这份清单</button></div>`;
+ }).join("");
+ document.querySelectorAll("[data-saved-del]").forEach(b=>b.onclick=()=>{
+  S.saved=S.saved.filter(x=>x.id!==+b.dataset.savedDel);save();renderSaved();});
+}
+$("manualBtn").onclick=()=>{
+ const nums=$("manualDraw").value.trim().split(/[\s,，+]+/).filter(Boolean).map(Number);
+ const g=G();
+ if(nums.length!==g.mainCount+g.subCount||nums.some(isNaN))
+  return $("manualResult").textContent=`请输入 ${g.mainCount}+${g.subCount} 个号码。`;
+ const draw={game:S.game,issue:"手动",main:nums.slice(0,g.mainCount),sub:nums.slice(g.mainCount),pool:(DATA.draws[S.game]||{}).pool};
+ renderSaved(draw);
+ $("manualResult").textContent="已按手动号码对奖，结果见下方已保存清单。";
+};
+$("allowDup").checked=S.allowDup;
+$("allowDup").onchange=e=>{S.allowDup=e.target.checked;save();};
+$("exportBtn").onclick=()=>{
+ const blob=new Blob([JSON.stringify(S,null,1)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="lucky-haoyun-backup.json";a.click();URL.revokeObjectURL(a.href);};
+$("importBtn").onclick=()=>$("importFile").click();
+$("importFile").onchange=e=>{
+ const f=e.target.files[0];if(!f)return;
+ f.text().then(t=>{try{const d=JSON.parse(t);
+  if(!d.lists||!d.chase)throw new Error("bad");
+  S=Object.assign(defaultState(),d);save();location.reload();}
+ catch(err){alert("备份文件格式不对，未导入。");}});};
+
+/* 计算器 */
+function renderCalc(){
+ const g=G(),type=$("calcType").value;
+ const inp=(id,label,val)=>`<div><label>${label}</label><input id="${id}" type="number" min="0" value="${val}"></div>`;
+ $("calcInputs").innerHTML=type==="compound"
+  ?`<div class="grid2">${inp("cMain",g.mainName+"个数",g.mainCount+1)}${inp("cSub",g.subName+"个数",g.subCount)}</div>`
+  :`<div class="grid2">${inp("cDan",g.mainName+"胆码个数",2)}${inp("cTuo",g.mainName+"拖码个数",6)}${inp("cSubDan",g.subName+"胆码个数",0)}${inp("cSubTuo",g.subName+"拖码个数",g.subCount+1)}</div>`;
+ document.querySelectorAll("#calcInputs input").forEach(i=>i.oninput=calc);
+ calc();
+}
+function calc(){
+ const g=G(),type=$("calcType").value;let bets=0;
+ const v=id=>Math.max(0,parseInt(($(id)||{}).value)||0);
+ if(type==="compound")bets=comb(v("cMain"),g.mainCount)*comb(v("cSub"),g.subCount);
+ else bets=comb(v("cTuo"),g.mainCount-v("cDan"))*comb(v("cSubTuo"),g.subCount-v("cSubDan"));
+ const price=2+(g.addon&&L().addon?1:0);
+ $("calcResult").textContent=bets>0?`${bets.toLocaleString("zh-CN")} 注 · ${ (bets*price).toLocaleString("zh-CN")} 元`:"参数不成立，注数为 0";
+}
+$("calcType").onchange=renderCalc;
+
+/* 数据更新接口 */
+async function fetchFirst(urls){
+ for(const url of urls){
+  try{
+   const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),8000);
+   const r=await fetch(url,{signal:ctl.signal,cache:"no-cache"});clearTimeout(timer);
+   if(!r.ok)continue;
+   return await r.json();
+  }catch(e){/* 试下一个镜像 */}
+ }
+ return null;
+}
+async function refreshData(manual){
+ const latest=await fetchFirst(MIRRORS);
+ if(latest&&latest.draws&&(latest.draws.ssq||latest.draws.dlt)){
+  DATA=latest;S.cache=latest;dataNote="已联网更新";
+  const hist=await fetchFirst(HISTORY_MIRRORS);
+  if(hist&&Array.isArray(hist.draws)&&hist.draws.length){HISTORY=hist.draws;S.cacheHistory=hist;}
+  save();renderAll();
+  if(manual)alert("开奖数据已更新。");
+ }else{
+  dataNote=S.cache?"离线缓存":"内嵌种子数据";
+  renderLatest();
+  if(manual)alert("更新失败，正在使用"+dataNote+"。请检查网络后重试。");
+ }
+ checkVersion();
+}
+async function checkVersion(){
+ const v=await fetchFirst(["data/version.json",
+  "https://cdn.jsdelivr.net/gh/dmbpa/Lucky-haoyun@main/data/version.json"]);
+ if(v&&v.appVersion&&v.appVersion!==APP_VERSION){
+  const b=$("banner");b.style.display="block";
+  b.textContent=`有新版程序 v${v.appVersion}（当前 v${APP_VERSION}）。离线版请下载新文件替换，数据更新不受影响。`;
+ }
+}
+$("refreshBtn").onclick=()=>refreshData(true);
+
+/* 导航与切换 */
+function switchPage(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="page-"+name));
+ document.querySelectorAll("#bottomNav button").forEach(b=>b.classList.toggle("on",b.dataset.page===name));
+}
+document.querySelectorAll("#bottomNav button").forEach(b=>b.onclick=()=>switchPage(b.dataset.page));
+document.querySelectorAll("#gameSeg button").forEach(b=>b.onclick=()=>{
+ S.game=b.dataset.game;save();renderAll();});
+function renderAll(){
+ document.querySelectorAll("#gameSeg button").forEach(b=>b.classList.toggle("on",b.dataset.game===S.game));
+ renderLatest();renderRows();renderChase();renderDraw();renderSaved();renderCalc();
+}
+if(!cryptoOK){const b=$("banner");b.style.display="block";
+ b.textContent="此浏览器不支持密码学随机接口，随机功能已停用（不降级普通随机），手选可正常使用。";}
+renderAll();
+refreshData(false);
+</script>
+</body>
+</html>
