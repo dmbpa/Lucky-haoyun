@@ -96,6 +96,34 @@ def parse_datachart(game, html):
     return draws
 
 
+def parse_text_fallback(game, html):
+    """表格结构变化时的兜底：按纯文本行解析 期号 号码... 金额... 日期。"""
+    cfg = GAMES[game]
+    text = strip_tags(html)
+    n = cfg["main_count"] + cfg["sub_count"]
+    pat = re.compile(r"(?<!\d)(\d{5})((?:\s+\d{1,2}){%d})\s+([\d,]+)\s+(\d+)\s+([\d,]+)\s+(\d+)\s+([\d,]+)\s+([\d,]+)\s+(\d{4}-\d{2}-\d{2})" % n)
+    draws = []
+    for m in pat.finditer(text):
+        nums = [int(x) for x in m.group(2).split()]
+        money = [int(m.group(i).replace(",", "")) for i in range(3, 9)]
+        draws.append({
+            "game": game, "issue": m.group(1), "date": m.group(9),
+            "main": sorted(nums[:cfg["main_count"]]), "sub": sorted(nums[cfg["main_count"]:]),
+            "pool": money[0], "sales": money[5],
+            "prizes": [{"level": 1, "count": money[1], "amount": money[2]},
+                       {"level": 2, "count": money[3], "amount": money[4]}],
+            "locations": [], "locationStatus": "待补查",
+            "source": "datachart.500.com", "status": "complete",
+        })
+    draws.sort(key=lambda d: int(d["issue"]), reverse=True)
+    # 去重保留首次
+    seen, uniq = set(), []
+    for d in draws:
+        if d["issue"] not in seen:
+            seen.add(d["issue"]); uniq.append(d)
+    return uniq
+
+
 def validate(game, draws):
     cfg = GAMES[game]
     if not draws:
@@ -160,7 +188,7 @@ def main():
     for game in GAMES:
         try:
             html = fetch(GAMES[game]["url"])
-            draws = parse_datachart(game, html)
+            draws = parse_datachart(game, html) or parse_text_fallback(game, html)
             validate(game, draws)
             try:
                 verify_second_source(game, draws[0])
