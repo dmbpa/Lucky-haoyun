@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""双色球/大乐透开奖数据自动更新（零依赖，仅标准库）。
+
+主源：datachart.500.com 历史数据页（期号/号码/奖池/一二等奖/销售额/日期）。
+第二源校验：新浪彩票（大乐透）、中彩网（双色球）页面中的最新期号与号码，
+与主源一致才发布；不一致或抓取失败时保留旧数据并以非 0 退出。
+官方站（cwl.gov.cn / lottery.gov.cn）对机房 IP 返回拦截，无法直抓，
+故采用第三方主源 + 双源交叉校验，界面标注来源，不冒充官方直连。
+中奖地 locations 暂不抓取，填 locationStatus=待补查，绝不编造。
+"""
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone, timedelta
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR = os.path.join(ROOT, "data")
+UA = {"User-Agent": "Mozilla/5.0 (compatible; LuckyHaoyun/1.0)", "Accept": "text/html,*/*"}
+GAMES = {
+    "ssq": {"main_count": 6, "main_max": 33, "sub_count": 1, "sub_max": 16,
+            "url": "https://datachart.500.com/ssq/history/newinc/history.php?limit=30"},
+    "dlt": {"main_count": 5, "main_max": 35, "sub_count": 2, "sub_max": 12,
+            "url": "https://datachart.500.com/dlt/history/newinc/history.php?limit=30"},
+}
+SECOND_SOURCE = {
+    "dlt": "https://lotto.sina.cn/open/openDetail.d.html?lottId=201",
+    "ssq": "https://www.zhcw.com/kjxx/ssq/",
+}
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=25) as resp:
+        raw = resp.read()
+    for enc in ("utf-8", "gb18030"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", "ignore")
+
+
+def strip_tags(html):
+    text = re.sub(r"(?is)<(script|style).*?</\1>", " ", html)
+    text = re.sub(r"(?s)<[^>]+>", " ", text)
+    return re.sub(r"\s+", " ", text)
+
+
+def parse_datachart(game, html):
+    """解析 datachart 历史表：期号 号码... 奖池 一等注数 一等奖金 二等注数 二等奖金 销售额 日期。"""
+    cfg = GAMES[game]
+    draws = []
+    for row in re.findall(r"(?is)<tr[^>]*>(.*?)</tr>", html):
+        cells = [strip_tags(c).strip() for c in re.findall(r"(?is)<td[^>]*>(.*?)</td>", row)]
+        if len(cells) < 1 + cfg["main_count"] + cfg["sub_count"]:
+            continue
+        if not re.fullmatch(r"\d{5,8}", cells[0] or ""):
+            continue
+        nums = []
+        ok = True
+        for c in cells[1:1 + cfg["main_count"] + cfg["sub_count"]]:
+            if not re.fullmatch(r"\d{1,2}", c or ""):
+                ok = False
+                break
+            nums.append(int(c))
+        if not ok:
+            continue
+        main = sorted(nums[:cfg["main_count"]])
+        sub = sorted(nums[cfg["main_count"]:])
+        rest = cells[1 + cfg["main_count"] + cfg["sub_count"]:]
+        money = []
+        date = None
+        for c in rest:
+            m = re.search(r"\d{4}-\d{2}-\d{2}", c or "")
+            if m:
+                date = m.group(0)
+            digits = re.sub(r"[^\d]", "", c or "")
+            if digits and not m:
+                money.append(int(digits))
+        draws.append({
+            "game": game, "issue": cells[0], "date": date,
+            "main": main, "sub": sub,
+            "pool": money[0] if len(money) > 0 else None,
+            "sales": money[5] if len(money) > 5 else None,
+            "prizes": ([{"level": 1, "count": money[1], "amount": money[2]},
+                        {"level": 2, "count": money[3], "amount": money[4]}]
+                       if len(money) >= 5 else []),
+            "locations": [], "locationStatus": "待补查",
+            "source": "datachart.500.com", "status": "complete",
+        })
+    draws.sort(key=lambda d: int(d["issue"]), reverse=True)
+    return draws
+
+
+def validate(game, draws):
+    cfg = GAMES[game]
+    if not draws:
+        raise ValueError(f"{game}: 主源未解析到任何期次")
+    issues = [int(d["issue"]) for d in draws]
+    if issues != sorted(issues, reverse=True) or len(set(issues)) != len(issues):
+        raise ValueError(f"{game}: 期号未严格递减或有重复")
+    for d in draws:
+        if len(d["main"]) != cfg["main_count"] or len(set(d["main"])) != cfg["main_count"]:
+            raise ValueError(f"{game} {d['issue']}: 主区号码个数错误")
+        if len(d["sub"]) != cfg["sub_count"] or len(set(d["sub"])) != cfg["sub_count"]:
+            raise ValueError(f"{game} {d['issue']}: 副区号码个数错误")
+        if not all(1 <= n <= cfg["main_max"] for n in d["main"]):
+            raise ValueError(f"{game} {d['issue']}: 主区号码超范围")
+        if not all(1 <= n <= cfg["sub_max"] for n in d["sub"]):
+            raise ValueError(f"{game} {d['issue']}: 副区号码超范围")
+
+
+def verify_second_source(game, latest):
+    """第二源页面须能找到最新期号，且号码序列与主源一致。"""
+    html = fetch(SECOND_SOURCE[game])
+    text = strip_tags(html)
+    issue = latest["issue"]
+    # 期号可能写作 26149 或 2026149，任一出现即可
+    if issue not in text and ("20" + issue) not in text:
+        raise ValueError(f"{game}: 第二源未找到期号 {issue}，可能尚未更新")
+    nums = latest["main"] + latest["sub"]
+    # 在期号附近窗口内查找号码（两位数补零或原样），全部命中才算一致
+    pos = max(text.find(issue), text.find("20" + issue))
+    window = text[max(0, pos - 200):pos + 2000]
+    missing = [n for n in nums
+               if not re.search(r"(?<!\d)0?%d(?!\d)" % n, window)]
+    if missing:
+        raise ValueError(f"{game}: 第二源号码校验不一致，缺 {missing}")
+
+
+def load_json(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def main():
+    now = datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds")
+    fetched = {}
+    for game in GAMES:
+        html = fetch(GAMES[game]["url"])
+        draws = parse_datachart(game, html)
+        validate(game, draws)
+        verify_second_source(game, draws[0])
+        fetched[game] = draws
+        print(f"{game}: 主源 {len(draws)} 期，最新 {draws[0]['issue']}，第二源校验通过")
+
+    old_latest = load_json(os.path.join(DATA_DIR, "latest.json"), {"draws": {}})
+    old_history = load_json(os.path.join(DATA_DIR, "history.json"), {"draws": []})
+    old_version = load_json(os.path.join(DATA_DIR, "version.json"), {"dataVersion": 0})
+
+    merged = {}
+    for d in old_history.get("draws", []):
+        merged[(d.get("game"), d.get("issue"))] = d
+    for game, draws in fetched.items():
+        for d in draws:
+            merged[(game, d["issue"])] = d
+    history = sorted(merged.values(),
+                     key=lambda d: (d.get("date") or "", int(d["issue"])), reverse=True)
+    # 每彩种保留最近 200 期
+    kept, counts = [], {}
+    for d in history:
+        counts[d["game"]] = counts.get(d["game"], 0) + 1
+        if counts[d["game"]] <= 200:
+            kept.append(d)
+
+    latest = {"schemaVersion": 1, "status": "ok", "updatedAt": now,
+              "draws": {g: fetched[g][0] for g in GAMES}}
+    history_doc = {"schemaVersion": 1, "status": "ok", "updatedAt": now, "draws": kept}
+
+    def core(doc):
+        d = dict(doc)
+        d.pop("updatedAt", None)
+        return d
+
+    if core(latest) == core(old_latest) and core(history_doc) == core(old_history):
+        print("数据未变化，不写文件。")
+        return 0
+
+    os.makedirs(DATA_DIR, exist_ok=True)
+    version = {"schemaVersion": 1,
+               "dataVersion": int(old_version.get("dataVersion", 0)) + 1,
+               "appVersion": old_version.get("appVersion", "1.0.0"),
+               "updatedAt": now}
+    for name, doc in (("latest.json", latest), ("history.json", history_doc),
+                      ("version.json", version)):
+        with open(os.path.join(DATA_DIR, name), "w", encoding="utf-8") as f:
+            json.dump(doc, f, ensure_ascii=False, indent=1)
+    print(f"已更新：dataVersion={version['dataVersion']}，历史 {len(kept)} 期。")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (urllib.error.URLError, ValueError, OSError) as e:
+        print(f"更新失败，保留旧数据：{e}", file=sys.stderr)
+        sys.exit(1)
