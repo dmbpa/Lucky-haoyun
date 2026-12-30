@@ -97,17 +97,20 @@ def parse_datachart(game, html):
 
 
 def parse_text_fallback(game, html):
-    """表格结构变化时的兜底：按纯文本行解析 期号 号码... 金额... 日期。"""
+    """兜底解析：期号+号码后扫描到日期，提取其中的金额序列（容忍多余列）。"""
     cfg = GAMES[game]
     text = strip_tags(html)
     n = cfg["main_count"] + cfg["sub_count"]
-    pat = re.compile(r"(?<!\d)(\d{5})((?:\s+\d{1,2}){%d})\s+([\d,]+)\s+(\d+)\s+([\d,]+)\s+(\d+)\s+([\d,]+)\s+([\d,]+)\s+(\d{4}-\d{2}-\d{2})" % n)
+    pat = re.compile(r"(?<!\d)(\d{5})((?:\s+\d{1,2}){%d})\s+(.{0,160}?)(\d{4}-\d{2}-\d{2})" % n)
     draws = []
     for m in pat.finditer(text):
         nums = [int(x) for x in m.group(2).split()]
-        money = [int(m.group(i).replace(",", "")) for i in range(3, 9)]
+        money = [int(x.replace(",", "")) for x in re.findall(r"[\d,]+", m.group(3)) if x.strip(",")]
+        if len(money) < 6:
+            continue
+        money = money[-6:]
         draws.append({
-            "game": game, "issue": m.group(1), "date": m.group(9),
+            "game": game, "issue": m.group(1), "date": m.group(4),
             "main": sorted(nums[:cfg["main_count"]]), "sub": sorted(nums[cfg["main_count"]:]),
             "pool": money[0], "sales": money[5],
             "prizes": [{"level": 1, "count": money[1], "amount": money[2]},
@@ -116,13 +119,11 @@ def parse_text_fallback(game, html):
             "source": "datachart.500.com", "status": "complete",
         })
     draws.sort(key=lambda d: int(d["issue"]), reverse=True)
-    # 去重保留首次
     seen, uniq = set(), []
     for d in draws:
         if d["issue"] not in seen:
             seen.add(d["issue"]); uniq.append(d)
     return uniq
-
 
 def validate(game, draws):
     cfg = GAMES[game]
