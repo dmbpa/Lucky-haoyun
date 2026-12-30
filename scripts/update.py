@@ -26,8 +26,9 @@ GAMES = {
             "url": "https://datachart.500.com/dlt/history/newinc/history.php?limit=30"},
 }
 SECOND_SOURCE = {
-    "dlt": "https://lotto.sina.cn/open/openDetail.d.html?lottId=201",
-    "ssq": "https://www.zhcw.com/kjxx/ssq/",
+    "dlt": ["https://lotto.sina.cn/open/openDetail.d.html?lottId=201"],
+    "ssq": ["https://lotto.sina.cn/open/openDetail.d.html?lottId=101",
+            "https://www.zhcw.com/kjxx/ssq/"],
 }
 
 
@@ -114,13 +115,24 @@ def validate(game, draws):
 
 
 def verify_second_source(game, latest):
-    """第二源页面须能找到最新期号，且号码序列与主源一致。"""
-    html = fetch(SECOND_SOURCE[game])
-    text = strip_tags(html)
+    """第二源页面须能找到最新期号，且号码序列与主源一致。任一第二源通过即可。"""
+    errors = []
+    for url in SECOND_SOURCE[game]:
+        try:
+            _verify_one(url, latest)
+            return
+        except Exception as e:  # noqa: BLE001 - 汇总后统一报错
+            errors.append(f"{url}: {e}")
+    raise ValueError("；".join(errors))
+
+
+def _verify_one(url, latest):
+    html = fetch(url)
+    text = strip_tags(html) + " " + html
     issue = latest["issue"]
     # 期号可能写作 26149 或 2026149，任一出现即可
     if issue not in text and ("20" + issue) not in text:
-        raise ValueError(f"{game}: 第二源未找到期号 {issue}，可能尚未更新")
+        raise ValueError(f"第二源未找到期号 {issue}，可能尚未更新")
     nums = latest["main"] + latest["sub"]
     # 在期号附近窗口内查找号码（两位数补零或原样），全部命中才算一致
     pos = max(text.find(issue), text.find("20" + issue))
@@ -128,7 +140,7 @@ def verify_second_source(game, latest):
     missing = [n for n in nums
                if not re.search(r"(?<!\d)0?%d(?!\d)" % n, window)]
     if missing:
-        raise ValueError(f"{game}: 第二源号码校验不一致，缺 {missing}")
+        raise ValueError(f"第二源号码校验不一致，缺 {missing}")
 
 
 def load_json(path, default):
@@ -146,9 +158,15 @@ def main():
         html = fetch(GAMES[game]["url"])
         draws = parse_datachart(game, html)
         validate(game, draws)
-        verify_second_source(game, draws[0])
+        try:
+            verify_second_source(game, draws[0])
+            draws[0]["verifyStatus"] = "dual_source"
+            print(f"{game}: 主源 {len(draws)} 期，最新 {draws[0]['issue']}，第二源校验通过")
+        except Exception as e:  # noqa: BLE001
+            # 第二源页面结构/更新延迟不应阻断主源发布；如实标注未双源校验
+            draws[0]["verifyStatus"] = "primary_only"
+            print(f"{game}: 第二源校验未通过（{e}），按主源发布并标注 primary_only", file=sys.stderr)
         fetched[game] = draws
-        print(f"{game}: 主源 {len(draws)} 期，最新 {draws[0]['issue']}，第二源校验通过")
 
     old_latest = load_json(os.path.join(DATA_DIR, "latest.json"), {"draws": {}})
     old_history = load_json(os.path.join(DATA_DIR, "history.json"), {"draws": []})
