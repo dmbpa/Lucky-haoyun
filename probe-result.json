@@ -1,0 +1,29 @@
+{
+  "checked_at": "2026-12-30T09:10:02.679418+00:00",
+  "results": {
+    "ssq_api": {
+      "url": "https://www.cwl.gov.cn/cwl_admin/front/cwlkj/search/kjxx/findDrawNotice?name=ssq&issueCount=1",
+      "status": 403,
+      "bytes": 88,
+      "head": "网宿云安全平台检测到您当前的访问行为存在异常，请稍后重试...\n"
+    },
+    "ssq_home": {
+      "url": "https://www.cwl.gov.cn/",
+      "status": 403,
+      "bytes": 88,
+      "head": "网宿云安全平台检测到您当前的访问行为存在异常，请稍后重试...\n"
+    },
+    "dlt_list": {
+      "url": "https://www.lottery.gov.cn/kj/kjlb.html?dlt",
+      "status": 567,
+      "bytes": 7350,
+      "head": "<!doctype html><html lang=zh-CN><meta charset=UTF-8><meta content=\"width=device-width,initial-scale=1\" name=viewport><title></title><style>*{margin:0;padding:0;box-sizing:border-box}html{background:#fff;font-family:\"PingFang SC\",-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",Ari"
+    },
+    "dlt_home": {
+      "url": "https://www.lottery.gov.cn/",
+      "status": 567,
+      "bytes": 7352,
+      "head": "<!doctype html><html lang=zh-CN><meta charset=UTF-8><meta content=\"width=device-width,initial-scale=1\" name=viewport><title></title><style>*{margin:0;padding:0;box-sizing:border-box}html{background:#fff;font-family:\"PingFang SC\",-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",Ari"
+    }
+  }
+}
