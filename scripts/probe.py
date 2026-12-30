@@ -1,9 +1,11 @@
 import json, urllib.request, urllib.error, hashlib, datetime
 TARGETS = {
-    "ssq_api": "https://www.cwl.gov.cn/cwl_admin/front/cwlkj/search/kjxx/findDrawNotice?name=ssq&issueCount=1",
-    "ssq_home": "https://www.cwl.gov.cn/",
-    "dlt_list": "https://www.lottery.gov.cn/kj/kjlb.html?dlt",
-    "dlt_home": "https://www.lottery.gov.cn/",
+    "sporttery_api": "https://webapi.sporttery.cn/gateway/lottery/getHistoryPageListV1.qry?gameNo=85&provinceId=0&pageSize=1&isVerify=1&pageNo=1",
+    "datachart_ssq": "https://datachart.500.com/ssq/history/newinc/history.php?limit=5",
+    "datachart_dlt": "https://datachart.500.com/dlt/history/newinc/history.php?limit=5",
+    "ai_caipiao_json": "https://raw.githubusercontent.com/ai-caipiao/ai-caipiao/main/data/draws.json",
+    "zhcw_ssq": "https://www.zhcw.com/kjxx/ssq/",
+    "sina_dlt": "https://lotto.sina.cn/open/openDetail.d.html?lottId=201",
 }
 results = {}
 for name, url in TARGETS.items():
