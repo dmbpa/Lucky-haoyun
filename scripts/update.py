@@ -172,6 +172,49 @@ def _verify_one(url, latest):
         raise ValueError(f"第二源号码校验不一致，缺 {missing}")
 
 
+PROVINCES = ["北京","天津","上海","重庆","河北","山西","辽宁","吉林","黑龙江","江苏","浙江","安徽","福建","江西","山东","河南","湖北","湖南","广东","海南","四川","贵州","云南","陕西","甘肃","青海","台湾","内蒙古","广西","西藏","宁夏","新疆","深圳"]
+
+def enrich_latest(game, draw):
+    """从第二源补一二等奖注数/奖金与一等奖省级分布；补不到如实标注。"""
+    notes = []
+    for url in SECOND_SOURCE[game]:
+        try:
+            text = strip_tags(fetch(url))
+        except Exception as e:  # noqa: BLE001
+            notes.append(f"{url}: {e}")
+            continue
+        if draw["issue"] not in text and ("20" + draw["issue"]) not in text:
+            notes.append(f"{url}: 未找到期号")
+            continue
+        # 奖级注数： 一等奖 ... N注 ... 奖金 M
+        for level, name in ((1, "一等奖"), (2, "二等奖")):
+            m = re.search(name + r"[^0-9]{0,30}?(\d{1,6})\s*注[^0-9]{0,30}?([\d,]{4,})", text)
+            if m and (not draw["prizes"] or draw["prizes"][level-1]["count"] == 0):
+                entry = {"level": level, "count": int(m.group(1)),
+                         "amount": int(m.group(2).replace(",", ""))}
+                if len(draw["prizes"]) >= level:
+                    draw["prizes"][level-1] = entry
+                else:
+                    draw["prizes"].append(entry)
+        # 省级分布：一等奖附近窗口内统计省份出现
+        idx = text.find("一等奖")
+        window = text[max(0, idx-100):idx+1500] if idx >= 0 else ""
+        found = []
+        for prov in PROVINCES:
+            c = window.count(prov)
+            if c:
+                found.append({"region": prov, "count": c, "level": 1, "granularity": "province"})
+        total1 = draw["prizes"][0]["count"] if draw["prizes"] else 0
+        if found and total1 and sum(f["count"] for f in found) == total1:
+            draw["locations"] = found
+            draw["locationStatus"] = "省级"
+            return
+        notes.append(f"{url}: 省级分布未对齐 found={found} total1={total1} snippet={window[:300]}")
+    if not draw.get("locations"):
+        draw["locationStatus"] = "待补查"
+    draw["enrichNote"] = "；".join(notes)[:800]
+
+
 def load_json(path, default):
     try:
         with open(path, encoding="utf-8") as f:
@@ -198,6 +241,7 @@ def main():
             except Exception as e:  # noqa: BLE001
                 draws[0]["verifyStatus"] = "primary_only"
                 print(f"{game}: 第二源校验未通过（{e}），按主源发布并标注 primary_only", file=sys.stderr)
+            enrich_latest(game, draws[0])
             fetched[game] = draws
         except Exception as e:  # noqa: BLE001
             errors[game] = f"{type(e).__name__}: {e}"
