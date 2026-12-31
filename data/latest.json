@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "status": "ok",
- "updatedAt": "2026-12-31T15:18:55+08:00",
+ "status": "partial",
+ "updatedAt": "2026-12-31T16:09:52+08:00",
  "draws": {
   "dlt": {
    "game": "dlt",
@@ -37,7 +37,7 @@
    "source": "datachart.500.com",
    "status": "complete",
    "verifyStatus": "dual_source",
-   "enrichNote": "https://lotto.sina.cn/open/openDetail.d.html?lottId=201: 省级分布未对齐 found=[] total1=0 snippet="
+   "enrichNote": "https://kaijiang.500.com/shtml/dlt/26150.shtml: 未找到期号；https://lotto.sina.cn/open/openDetail.d.html?lottId=201: 省级分布未对齐 found=[] total1=0 textlen=63 snippet="
   },
   "ssq": {
    "game": "ssq",
