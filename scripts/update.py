@@ -244,6 +244,39 @@ def enrich_from_xml(game, draw):
     draw["prizeSource"] = "kaijiang.500.com XML"
 
 
+def enrich_locations_sina(game, draw):
+    """新浪彩票首页开奖快报链接 -> 文章正文解析一等奖省级分布。"""
+    home = fetch("https://lotto.sina.cn/")
+    links = re.findall(r'href="([^"]*detail-[^"]*\.d\.html[^"]*)"[^>]*>([^<]{4,60})<', home)
+    keyword = "双色球" if game == "ssq" else "大乐透"
+    total1 = next((p["count"] for p in draw.get("prizes", []) if p["level"] == 1), 0)
+    for href, title in links:
+        if keyword not in title or ("头奖" not in title and "一等奖" not in title):
+            continue
+        url = href if href.startswith("http") else "https://lotto.sina.cn" + href
+        text = strip_tags(fetch(url))
+        if draw["issue"] not in text and f"20{draw['issue']}" not in text:
+            continue
+        m = re.search(r"分落[^。；]{0,200}", text)
+        window = m.group(0) if m else ""
+        found = {}
+        for region in PROVINCES:
+            for mm in re.finditer(region + r"(?:中出|独揽|中|分得)?(\d+)注", window):
+                found[region] = found.get(region, 0) + int(mm.group(1))
+            if region in window and region not in found and re.search(region + r"[^，。；]{0,4}各(?:中|1)注", window):
+                found[region] = 1
+        if found and sum(found.values()) == total1 and total1 > 0:
+            draw["locations"] = [{"region": k, "count": v, "level": 1,
+                                  "granularity": "province"} for k, v in found.items()]
+            draw["locationStatus"] = "省级"
+            draw["locationSource"] = url
+            return True
+        draw["enrichNote"] = f"sina {url} window={window[:200]} found={found} total1={total1}"
+        return False
+    draw["enrichNote"] = f"sina 首页未找到{keyword}头奖快报 links={len(links)}"
+    return False
+
+
 def load_json(path, default):
     try:
         with open(path, encoding="utf-8") as f:
@@ -274,7 +307,10 @@ def main():
                 enrich_from_xml(game, draws[0])
             except Exception as e:  # noqa: BLE001
                 print(f"{game}: XML 补奖级失败 {e}", file=sys.stderr)
-            enrich_latest(game, draws[0])
+            try:
+                enrich_locations_sina(game, draws[0])
+            except Exception as e:  # noqa: BLE001
+                draws[0]["enrichNote"] = f"sina locations failed: {e}"
             fetched[game] = draws
         except Exception as e:  # noqa: BLE001
             errors[game] = f"{type(e).__name__}: {e}"
