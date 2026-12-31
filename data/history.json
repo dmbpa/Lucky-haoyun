@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "status": "ok",
- "updatedAt": "2026-12-31T18:15:30+08:00",
+ "updatedAt": "2026-12-31T18:23:23+08:00",
  "draws": [
   {
    "game": "dlt",
@@ -24,12 +24,20 @@
     {
      "level": 1,
      "count": 7,
-     "amount": 7506641
+     "amount": 7506641,
+     "baseCount": 7,
+     "baseAmount": 7506641,
+     "addCount": 0,
+     "addAmount": 0
     },
     {
      "level": 2,
-     "count": 88,
-     "amount": 402106
+     "count": 80,
+     "amount": 223392,
+     "baseCount": 80,
+     "baseAmount": 223392,
+     "addCount": 8,
+     "addAmount": 178714
     },
     {
      "level": 3,
@@ -50,6 +58,21 @@
      "level": 6,
      "count": 671027,
      "amount": 15
+    },
+    {
+     "level": 7,
+     "count": 7555793,
+     "amount": 5
+    },
+    {
+     "level": 8,
+     "count": 0,
+     "amount": 0
+    },
+    {
+     "level": 9,
+     "count": 0,
+     "amount": 0
     }
    ],
    "locations": [
