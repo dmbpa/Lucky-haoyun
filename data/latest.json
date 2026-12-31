@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "status": "ok",
- "updatedAt": "2026-12-31T18:23:23+08:00",
+ "updatedAt": "2027-01-01T00:40:45+08:00",
  "draws": {
   "dlt": {
    "game": "dlt",
@@ -122,74 +122,62 @@
   },
   "ssq": {
    "game": "ssq",
-   "issue": "26150",
-   "date": "2026-12-29",
+   "issue": "26151",
+   "date": "2026-12-31",
    "main": [
     5,
-    7,
     15,
-    18,
-    27,
-    32
+    16,
+    17,
+    22,
+    31
    ],
    "sub": [
-    3
+    8
    ],
-   "pool": 1398837652,
-   "sales": 386158838,
+   "pool": 1385355022,
+   "sales": 394209668,
    "prizes": [
     {
      "level": 1,
-     "count": 7,
-     "amount": 7791586
+     "count": 11,
+     "amount": 6372475
     },
     {
      "level": 2,
-     "count": 242,
-     "amount": 100935
+     "count": 102,
+     "amount": 185015
     },
     {
      "level": 3,
-     "count": 1945,
+     "count": 1835,
      "amount": 3000
     },
     {
      "level": 4,
-     "count": 96836,
+     "count": 96428,
      "amount": 200
     },
     {
      "level": 5,
-     "count": 1713043,
+     "count": 1696427,
      "amount": 10
     },
     {
      "level": 6,
-     "count": 9835933,
+     "count": 15184348,
      "amount": 5
     }
    ],
    "locations": [
     {
-     "region": "上海",
-     "count": 1,
-     "level": 1,
-     "granularity": "province"
-    },
-    {
-     "region": "山西",
-     "count": 1,
-     "level": 1,
-     "granularity": "province"
-    },
-    {
      "region": "江苏",
-     "count": 1,
+     "count": 2,
      "level": 1,
      "granularity": "province"
     },
     {
-     "region": "浙江",
+     "region": "安徽",
      "count": 1,
      "level": 1,
      "granularity": "province"
@@ -201,13 +189,31 @@
      "granularity": "province"
     },
     {
+     "region": "湖北",
+     "count": 1,
+     "level": 1,
+     "granularity": "province"
+    },
+    {
+     "region": "湖南",
+     "count": 2,
+     "level": 1,
+     "granularity": "province"
+    },
+    {
      "region": "广东",
      "count": 1,
      "level": 1,
      "granularity": "province"
     },
     {
-     "region": "云南",
+     "region": "陕西",
+     "count": 2,
+     "level": 1,
+     "granularity": "province"
+    },
+    {
+     "region": "深圳",
      "count": 1,
      "level": 1,
      "granularity": "province"
@@ -218,7 +224,7 @@
    "status": "complete",
    "verifyStatus": "dual_source",
    "prizeSource": "kaijiang.500.com XML",
-   "locationSource": "https://lotto.sina.cn/2026-12-29/detail-inkfvnta1147746.d.html?vt=4"
+   "locationSource": "https://lotto.sina.cn/2026-12-31/detail-inkfzywy0228092.d.html?vt=4"
   }
  }
 }
