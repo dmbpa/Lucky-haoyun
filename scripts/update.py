@@ -177,7 +177,8 @@ PROVINCES = ["北京","天津","上海","重庆","河北","山西","辽宁","吉
 def enrich_latest(game, draw):
     """从第二源补一二等奖注数/奖金与一等奖省级分布；补不到如实标注。"""
     notes = []
-    for url in SECOND_SOURCE[game]:
+    detail = f"https://kaijiang.500.com/shtml/{game}/{draw['issue']}.shtml"
+    for url in [detail] + SECOND_SOURCE[game]:
         try:
             text = strip_tags(fetch(url))
         except Exception as e:  # noqa: BLE001
@@ -209,7 +210,7 @@ def enrich_latest(game, draw):
             draw["locations"] = found
             draw["locationStatus"] = "省级"
             return
-        notes.append(f"{url}: 省级分布未对齐 found={found} total1={total1} snippet={window[:300]}")
+        notes.append(f"{url}: 省级分布未对齐 found={found} total1={total1} textlen={len(text)} snippet={window[:300]}")
     if not draw.get("locations"):
         draw["locationStatus"] = "待补查"
     draw["enrichNote"] = "；".join(notes)[:800]
