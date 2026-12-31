@@ -257,14 +257,17 @@ def enrich_locations_sina(game, draw):
         text = strip_tags(fetch(url))
         if draw["issue"] not in text and f"20{draw['issue']}" not in text:
             continue
-        m = re.search(r"分落[^。；]{0,200}", text)
-        window = m.group(0) if m else ""
+        windows = re.findall(r"[^。]{0,80}(?:分落|中出|头奖)[^。]{0,200}", text)
+        window = "；".join(windows)
         found = {}
         for region in PROVINCES:
             for mm in re.finditer(region + r"(?:中出|独揽|中|分得)?(\d+)注", window):
                 found[region] = found.get(region, 0) + int(mm.group(1))
-            if region in window and region not in found and re.search(region + r"[^，。；]{0,4}各(?:中|1)注", window):
-                found[region] = 1
+        # "江苏、山东、广东各1注" / "分落山西、上海…和云南"（无注数=各1注）
+        for seg in re.findall(r"((?:[\u4e00-\u9fa5]{2,3}[、和])+[\u4e00-\u9fa5]{2,3})(?:各1注|各中1注)?(?=[，。；]|$)", window):
+            for region in PROVINCES:
+                if region in seg and region not in found:
+                    found[region] = 1
         if found and sum(found.values()) == total1 and total1 > 0:
             draw["locations"] = [{"region": k, "count": v, "level": 1,
                                   "granularity": "province"} for k, v in found.items()]
