@@ -216,6 +216,34 @@ def enrich_latest(game, draw):
     draw["enrichNote"] = "；".join(notes)[:800]
 
 
+def enrich_from_xml(game, draw):
+    """500彩票网开奖 XML：各奖级注数/奖金、奖池、销售额（静态文件，机房可达）。"""
+    url = f"https://kaijiang.500.com/static/info/kaijiang/xml/{game}/{draw['issue']}.xml"
+    xml = fetch(url)
+    def field(tag):
+        m = re.search(rf"<{tag}>([^<]*)</{tag}>", xml)
+        return m.group(1).strip() if m else ""
+    if field("PeriodicalNO") != draw["issue"]:
+        raise ValueError(f"XML 期号不符 {field('PeriodicalNO')}")
+    prizes = []
+    for level in range(1, 10):
+        num, money = field(f"Num{level}"), field(f"Money{level}")
+        if num == "" and money == "":
+            continue
+        prizes.append({"level": level,
+                       "count": int(num.replace(",", "") or 0),
+                       "amount": int(float(money.replace(",", "") or 0))})
+    if prizes:
+        draw["prizes"] = prizes
+    pool = field("CCMoney")
+    if pool:
+        draw["pool"] = int(float(pool.replace(",", "")))
+    sales = field("TotalMoney")
+    if sales:
+        draw["sales"] = int(float(sales.replace(",", "")))
+    draw["prizeSource"] = "kaijiang.500.com XML"
+
+
 def load_json(path, default):
     try:
         with open(path, encoding="utf-8") as f:
@@ -242,6 +270,10 @@ def main():
             except Exception as e:  # noqa: BLE001
                 draws[0]["verifyStatus"] = "primary_only"
                 print(f"{game}: 第二源校验未通过（{e}），按主源发布并标注 primary_only", file=sys.stderr)
+            try:
+                enrich_from_xml(game, draws[0])
+            except Exception as e:  # noqa: BLE001
+                print(f"{game}: XML 补奖级失败 {e}", file=sys.stderr)
             enrich_latest(game, draws[0])
             fetched[game] = draws
         except Exception as e:  # noqa: BLE001
