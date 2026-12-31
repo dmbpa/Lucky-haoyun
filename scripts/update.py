@@ -229,10 +229,21 @@ def enrich_from_xml(game, draw):
     for level in range(1, 10):
         num, money = field(f"Num{level}"), field(f"Money{level}")
         if num == "" and money == "":
+            num, money = field(f"BaseNum{level}"), field(f"BaseMoney{level}")
+        if num == "" and money == "":
             continue
-        prizes.append({"level": level,
-                       "count": int(num.replace(",", "") or 0),
-                       "amount": int(float(money.replace(",", "") or 0))})
+        entry = {"level": level,
+                 "count": int(num.replace(",", "") or 0),
+                 "amount": int(float(money.replace(",", "") or 0))}
+        if game == "dlt" and level <= 2:
+            # 官方口径：基本/追加分开，Money2 是合并值不能用
+            entry["baseCount"] = int(field(f"BaseNum{level}").replace(",", "") or 0)
+            entry["baseAmount"] = int(float(field(f"BaseMoney{level}").replace(",", "") or 0))
+            entry["addCount"] = int(field(f"AdditionNum{level}").replace(",", "") or 0)
+            entry["addAmount"] = int(float(field(f"AdditionMoney{level}").replace(",", "") or 0))
+            entry["count"] = entry["baseCount"]
+            entry["amount"] = entry["baseAmount"]
+        prizes.append(entry)
     if prizes:
         draw["prizes"] = prizes
     pool = field("CCMoney")
