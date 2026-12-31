@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "status": "partial",
- "updatedAt": "2026-12-31T04:58:18+08:00",
+ "status": "ok",
+ "updatedAt": "2026-12-31T15:18:55+08:00",
  "draws": {
   "dlt": {
    "game": "dlt",
@@ -36,7 +36,8 @@
    "locationStatus": "待补查",
    "source": "datachart.500.com",
    "status": "complete",
-   "verifyStatus": "dual_source"
+   "verifyStatus": "dual_source",
+   "enrichNote": "https://lotto.sina.cn/open/openDetail.d.html?lottId=201: 省级分布未对齐 found=[] total1=0 snippet="
   },
   "ssq": {
    "game": "ssq",
@@ -71,7 +72,8 @@
    "locationStatus": "待补查",
    "source": "datachart.500.com",
    "status": "complete",
-   "verifyStatus": "dual_source"
+   "verifyStatus": "dual_source",
+   "enrichNote": "https://lotto.sina.cn/open/openDetail.d.html?lottId=101: 省级分布未对齐 found=[] total1=7 snippet=；https://www.zhcw.com/kjxx/ssq/: <urlopen error timed out>"
   }
  }
 }
