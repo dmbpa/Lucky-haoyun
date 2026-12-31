@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "status": "ok",
- "updatedAt": "2026-12-31T18:13:37+08:00",
+ "updatedAt": "2026-12-31T18:15:30+08:00",
  "draws": {
   "dlt": {
    "game": "dlt",
@@ -52,13 +52,50 @@
      "amount": 15
     }
    ],
-   "locations": [],
-   "locationStatus": "待补查",
+   "locations": [
+    {
+     "region": "浙江",
+     "count": 2,
+     "level": 1,
+     "granularity": "province"
+    },
+    {
+     "region": "重庆",
+     "count": 1,
+     "level": 1,
+     "granularity": "province"
+    },
+    {
+     "region": "江苏",
+     "count": 1,
+     "level": 1,
+     "granularity": "province"
+    },
+    {
+     "region": "山东",
+     "count": 1,
+     "level": 1,
+     "granularity": "province"
+    },
+    {
+     "region": "广东",
+     "count": 1,
+     "level": 1,
+     "granularity": "province"
+    },
+    {
+     "region": "贵州",
+     "count": 1,
+     "level": 1,
+     "granularity": "province"
+    }
+   ],
+   "locationStatus": "省级",
    "source": "datachart.500.com",
    "status": "complete",
    "verifyStatus": "dual_source",
    "prizeSource": "kaijiang.500.com XML",
-   "enrichNote": "sina https://lotto.sina.cn/2026-12-30/detail-inkfxrry5104833.d.html?vt=4 window= found={} total1=7"
+   "locationSource": "https://lotto.sina.cn/2026-12-30/detail-inkfxrry5104833.d.html?vt=4"
   },
   "ssq": {
    "game": "ssq",
@@ -109,13 +146,56 @@
      "amount": 5
     }
    ],
-   "locations": [],
-   "locationStatus": "待补查",
+   "locations": [
+    {
+     "region": "上海",
+     "count": 1,
+     "level": 1,
+     "granularity": "province"
+    },
+    {
+     "region": "山西",
+     "count": 1,
+     "level": 1,
+     "granularity": "province"
+    },
+    {
+     "region": "江苏",
+     "count": 1,
+     "level": 1,
+     "granularity": "province"
+    },
+    {
+     "region": "浙江",
+     "count": 1,
+     "level": 1,
+     "granularity": "province"
+    },
+    {
+     "region": "福建",
+     "count": 1,
+     "level": 1,
+     "granularity": "province"
+    },
+    {
+     "region": "广东",
+     "count": 1,
+     "level": 1,
+     "granularity": "province"
+    },
+    {
+     "region": "云南",
+     "count": 1,
+     "level": 1,
+     "granularity": "province"
+    }
+   ],
+   "locationStatus": "省级",
    "source": "datachart.500.com",
    "status": "complete",
    "verifyStatus": "dual_source",
    "prizeSource": "kaijiang.500.com XML",
-   "enrichNote": "sina https://lotto.sina.cn/2026-12-29/detail-inkfvnta1147746.d.html?vt=4 window=分落7地，分落山西、上海、江苏、浙江、福建、广东和云南 found={} total1=7"
+   "locationSource": "https://lotto.sina.cn/2026-12-29/detail-inkfvnta1147746.d.html?vt=4"
   }
  }
 }
