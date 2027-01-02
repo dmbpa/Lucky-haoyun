@@ -1,67 +1,67 @@
 {
  "schemaVersion": 1,
  "status": "ok",
- "updatedAt": "2027-01-01T00:40:45+08:00",
+ "updatedAt": "2027-01-03T00:10:51+08:00",
  "draws": {
   "dlt": {
    "game": "dlt",
-   "issue": "26150",
-   "date": "2026-12-30",
+   "issue": "27001",
+   "date": "2027-01-02",
    "main": [
-    2,
     5,
-    23,
-    32,
-    35
+    15,
+    16,
+    33,
+    34
    ],
    "sub": [
     8,
-    9
+    10
    ],
-   "pool": 770571096,
-   "sales": 307206563,
+   "pool": 764621713,
+   "sales": 315112750,
    "prizes": [
     {
      "level": 1,
-     "count": 7,
-     "amount": 7506641,
-     "baseCount": 7,
-     "baseAmount": 7506641,
-     "addCount": 0,
-     "addAmount": 0
+     "count": 10,
+     "amount": 6534183,
+     "baseCount": 10,
+     "baseAmount": 6534183,
+     "addCount": 1,
+     "addAmount": 5227346
     },
     {
      "level": 2,
-     "count": 80,
-     "amount": 223392,
-     "baseCount": 80,
-     "baseAmount": 223392,
-     "addCount": 8,
-     "addAmount": 178714
+     "count": 122,
+     "amount": 137659,
+     "baseCount": 122,
+     "baseAmount": 137659,
+     "addCount": 13,
+     "addAmount": 110127
     },
     {
      "level": 3,
-     "count": 753,
+     "count": 1203,
      "amount": 5000
     },
     {
      "level": 4,
-     "count": 13341,
+     "count": 20305,
      "amount": 300
     },
     {
      "level": 5,
-     "count": 47914,
+     "count": 61493,
      "amount": 150
     },
     {
      "level": 6,
-     "count": 671027,
+     "count": 767131,
      "amount": 15
     },
     {
      "level": 7,
-     "count": 7555793,
+     "count": 7744388,
      "amount": 5
     },
     {
@@ -75,50 +75,13 @@
      "amount": 0
     }
    ],
-   "locations": [
-    {
-     "region": "浙江",
-     "count": 2,
-     "level": 1,
-     "granularity": "province"
-    },
-    {
-     "region": "重庆",
-     "count": 1,
-     "level": 1,
-     "granularity": "province"
-    },
-    {
-     "region": "江苏",
-     "count": 1,
-     "level": 1,
-     "granularity": "province"
-    },
-    {
-     "region": "山东",
-     "count": 1,
-     "level": 1,
-     "granularity": "province"
-    },
-    {
-     "region": "广东",
-     "count": 1,
-     "level": 1,
-     "granularity": "province"
-    },
-    {
-     "region": "贵州",
-     "count": 1,
-     "level": 1,
-     "granularity": "province"
-    }
-   ],
-   "locationStatus": "省级",
+   "locations": [],
+   "locationStatus": "待补查",
    "source": "datachart.500.com",
    "status": "complete",
    "verifyStatus": "dual_source",
    "prizeSource": "kaijiang.500.com XML",
-   "locationSource": "https://lotto.sina.cn/2026-12-30/detail-inkfxrry5104833.d.html?vt=4"
+   "enrichNote": "sina https://lotto.sina.cn/2027-01-02/detail-inkhhpcc0426997.d.html?vt=4 window= 大乐透头奖开10注653万1注追加 奖池余额7.6亿_新浪彩票 大乐透头奖开10注653万1注追加 奖池余额7.6亿 大乐透头奖开10注653万1注追加 奖池余额7.6亿 新浪彩票 2027年01月02日 22:45 体彩开奖直播截图 北京时间1月2日晚，体彩大乐透第27001期开奖，当期开奖号码为前区05 15 16 33 34，后区08 10；其中，1注追加头奖1176万花落江苏，另外9注基 found={} total1=10"
   },
   "ssq": {
    "game": "ssq",
