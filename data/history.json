@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "status": "ok",
- "updatedAt": "2027-01-03T00:10:51+08:00",
+ "updatedAt": "2027-01-03T00:18:21+08:00",
  "draws": [
   {
    "game": "dlt",
@@ -75,13 +75,38 @@
      "amount": 0
     }
    ],
-   "locations": [],
-   "locationStatus": "待补查",
+   "locations": [
+    {
+     "region": "江苏",
+     "count": 1,
+     "level": 1,
+     "granularity": "province"
+    },
+    {
+     "region": "安徽",
+     "count": 2,
+     "level": 1,
+     "granularity": "province"
+    },
+    {
+     "region": "河南",
+     "count": 6,
+     "level": 1,
+     "granularity": "province"
+    },
+    {
+     "region": "湖南",
+     "count": 1,
+     "level": 1,
+     "granularity": "province"
+    }
+   ],
+   "locationStatus": "省级",
    "source": "datachart.500.com",
    "status": "complete",
    "verifyStatus": "dual_source",
    "prizeSource": "kaijiang.500.com XML",
-   "enrichNote": "sina https://lotto.sina.cn/2027-01-02/detail-inkhhpcc0426997.d.html?vt=4 window= 大乐透头奖开10注653万1注追加 奖池余额7.6亿_新浪彩票 大乐透头奖开10注653万1注追加 奖池余额7.6亿 大乐透头奖开10注653万1注追加 奖池余额7.6亿 新浪彩票 2027年01月02日 22:45 体彩开奖直播截图 北京时间1月2日晚，体彩大乐透第27001期开奖，当期开奖号码为前区05 15 16 33 34，后区08 10；其中，1注追加头奖1176万花落江苏，另外9注基 found={} total1=10"
+   "locationSource": "https://lotto.sina.cn/2027-01-02/detail-inkhhpcc0426997.d.html?vt=4"
   },
   {
    "game": "ssq",
