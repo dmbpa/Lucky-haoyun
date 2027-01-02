@@ -274,6 +274,15 @@ def enrich_locations_sina(game, draw):
         for region in PROVINCES:
             for mm in re.finditer(region + r"(?:中出|独揽|中|分得)?(\d+)注", window):
                 found[region] = found.get(region, 0) + int(mm.group(1))
+            # "分落河南（6注）、安徽（2注）和湖南"：括号注数
+            for mm in re.finditer(region + r"[（(](\d+)注[）)]", window):
+                found[region] = found.get(region, 0) + int(mm.group(1))
+            # "1注追加头奖…花落江苏"：花落单地=1注（已有注数不重复计）
+            if region not in found and re.search(r"花落" + region, window):
+                found[region] = 1
+            # "…安徽（2注）和湖南。"：句末和+单地=1注
+            if region not in found and re.search(r"和" + region + r"(?=[。；，]|$)", window):
+                found[region] = 1
         # "江苏、山东、广东各1注" / "分落山西、上海…和云南"（无注数=各1注）
         for seg in re.findall(r"((?:[\u4e00-\u9fa5]{2,3}[、和])+[\u4e00-\u9fa5]{2,3})(?:各1注|各中1注)?(?=[，。；]|$)", window):
             for region in PROVINCES:
