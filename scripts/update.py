@@ -268,7 +268,7 @@ def enrich_locations_sina(game, draw):
         text = strip_tags(fetch(url))
         if draw["issue"] not in text and f"20{draw['issue']}" not in text:
             continue
-        windows = re.findall(r"[^。]{0,80}(?:分落|中出|头奖)[^。]{0,200}", text)
+        windows = [s for s in text.split("。") if any(k in s for k in ("分落", "花落", "中出", "头奖"))]
         window = "；".join(windows)
         found = {}
         for region in PROVINCES:
