@@ -1,12 +1,9 @@
 {
- "checkedAt": "2027-01-03T00:18:21+08:00",
- "ok": [
-  "dlt",
-  "ssq"
- ],
- "errors": {},
- "latestIssues": {
-  "ssq": "26151",
-  "dlt": "27001"
- }
+ "checkedAt": "2027-01-03T00:22:14+08:00",
+ "ok": [],
+ "errors": {
+  "ssq": "URLError: <urlopen error [Errno 101] Network is unreachable>",
+  "dlt": "URLError: <urlopen error [Errno 101] Network is unreachable>"
+ },
+ "latestIssues": {}
 }
